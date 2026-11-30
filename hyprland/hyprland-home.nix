@@ -1,7 +1,8 @@
 { config, lib, pkgs, userName, ... }:
 let
   render_style = import ../styles/render.nix { inherit config lib; };
-  hyprland_base_config = render_style (builtins.readFile ./hyprland.lua);
+  hyprland_base_config = builtins.replaceStrings [ "@wlrctl@" ] [ "${pkgs.wlrctl}/bin/wlrctl" ]
+    (render_style (builtins.readFile ./hyprland.lua));
   additional_config = builtins.readFile (./${userName}.lua);
   lock_enabled = userName != "melk-vm";
   inherit (config.lib.stylix) colors;

@@ -264,10 +264,8 @@
     emacs-lsp-booster
     nixfmt
     nil
-    aspell
-    # TODO FIX deprecated
+    (aspellWithDicts (dicts: [ dicts.en ]))
     # aspellDicts.fr
-    # aspellDicts.en
     # aspellDicts.en-science
     # aspellDicts.en-computers
     # aspellDicts.tr

@@ -128,19 +128,18 @@ hl.bind(mainMod .. " + ALT + K", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
--- toggle wheel clicks for both scroll directions
+-- toggle wheel clicks while keeping held modifiers
 local wheel_click_enabled = false
 local scroll_event_delay = hl.get_config("binds.scroll_event_delay")
 local wheel_click_binds = {}
-local click_down = hl.dsp.send_key_state({ mods = "", key = "mouse:272", state = "down" })
-local click_up = hl.dsp.send_key_state({ mods = "", key = "mouse:272", state = "up" })
-for _, direction in ipairs({ "mouse_up", "mouse_down" }) do
-  local bind = hl.bind(direction, function()
-    hl.dispatch(click_down)
-    hl.dispatch(click_up)
-  end)
-  bind:set_enabled(false)
-  table.insert(wheel_click_binds, bind)
+local wheel_click = hl.dsp.exec_cmd("@wlrctl@ pointer click left")
+for _, mods in ipairs({ "", "CTRL", "SHIFT", "CTRL + SHIFT", "ALT", "CTRL + ALT", "SHIFT + ALT", "CTRL + SHIFT + ALT" }) do
+  for _, direction in ipairs({ "mouse_up", "mouse_down" }) do
+    local key = mods == "" and direction or mods .. " + " .. direction
+    local bind = hl.bind(key, wheel_click)
+    bind:set_enabled(false)
+    table.insert(wheel_click_binds, bind)
+  end
 end
 hl.bind(mainMod .. " + ALT + M", function()
   wheel_click_enabled = not wheel_click_enabled
