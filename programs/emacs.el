@@ -20,12 +20,17 @@
   (find-file (concat (file-name-sans-extension buffer-file-name) ".pdf"))
   (async-shell-command "latex-watch.sh"))
 
+(defun enable_refill_outside_org ()
+  (unless (derived-mode-p 'org-mode) (refill-mode 1)))
+
 (use-package emacs
   :hook ((prog-mode . display-line-numbers-mode)
          ;; (prog-mode . flyspell-prog-mode)
          ;; (text-mode . flyspell-mode)
          (flyspell-mode . flyspell-buffer)
-         (text-mode . refill-mode)
+         (text-mode . enable_refill_outside_org)
+         (org-mode . visual-line-mode)
+         (org-mode . auto-fill-mode)
          (before-save . delete-trailing-whitespace))
   :bind (("C-x C-B" . nil)
 	       ("C-x C-B" . 'switch-to-buffer)
