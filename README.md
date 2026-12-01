@@ -362,9 +362,12 @@ activity, the steam watcher uses its encrypted configuration, and mpv has
 a logger and sender. aw-sync waits for ~/activity-data/.git before
 exporting into that repo. emacs also reports through activity-watch-mode.
 
-the aspell personal dictionary is merged with programs/aspell/en.pws on
-activation. a user service watches local changes and merges new words
-back into this repo, keeping words from both copies.
+emacs and libreoffice use hunspell. home activation merges the old
+aspell vocabulary and the current personal dictionaries with
+programs/aspell/en.pws. a user service copies words added in hunspell or
+libreoffice's standard dictionary back into the repo. repo words reach
+both apps on activation. close libreoffice before rebuilding to refresh
+its dictionary.
 
 strawberry uses programs/strawberry/strawberry.conf. activation copies it
 to the user's config as a writable file, and a user service copies local

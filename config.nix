@@ -264,11 +264,6 @@
     emacs-lsp-booster
     nixfmt
     nil
-    (aspellWithDicts (dicts: [ dicts.en ]))
-    # aspellDicts.fr
-    # aspellDicts.en-science
-    # aspellDicts.en-computers
-    # aspellDicts.tr
 
     # trashy
     ntfs3g
