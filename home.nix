@@ -16,7 +16,7 @@
     ./programs/mpv.nix
     ./programs/git-sync.nix
     ./programs/ssh/ssh.nix
-    ./programs/aspell/aspell.nix
+    ./programs/spelling.nix
     ./programs/emacs.nix
     ./programs/strawberry/strawberry.nix
   ];
