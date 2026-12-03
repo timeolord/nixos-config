@@ -466,6 +466,12 @@
     (dotimes (_ (- (seq-reduce #'+ floored 0) (seq-reduce #'+ widths 0)) floored)
       (let ((i (seq-position floored (seq-max floored)))) (aset floored i (1- (aref floored i)))))))
 
+(defun org_table_wrap_no_ellipsis (&rest _)
+  "hide the raw table without an ellipsis, upstream asks for one and org draws its ▾ next to the box"
+  (remove-from-invisibility-spec '(org-table-wrap . t))
+  (remove-from-invisibility-spec 'org-table-wrap)
+  (add-to-invisibility-spec 'org-table-wrap))
+
 ;; the stock allocation is purely proportional so short columns get chopped mid word (statu|s),
 ;; these advices make sure each column fits its longest word first
 (use-package org-table-wrap
@@ -474,7 +480,8 @@
   :custom (org-table-wrap-width-fraction 0.95)
   :config
   (advice-add 'org-table-wrap--parse-table :filter-return (lambda (rows) (setq org_table_wrap_rows rows)))
-  (advice-add 'org-table-wrap--allocate-widths :filter-return #'org_table_wrap_word_floor))
+  (advice-add 'org-table-wrap--allocate-widths :filter-return #'org_table_wrap_word_floor)
+  (advice-add 'org-table-wrap--apply-overlay :after #'org_table_wrap_no_ellipsis))
 
 (use-package wgsl-mode
   :ensure t
