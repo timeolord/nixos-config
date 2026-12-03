@@ -32,6 +32,11 @@
       url = "github:nix-community/emacs-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # not packaged anywhere, programs/emacs.nix builds it to wrap org table cells
+    org-table-wrap = {
+      url = "github:benthamite/org-table-wrap";
+      flake = false;
+    };
     godsays-flake = {
       url = "github:timeolord/godsays-haskell";
       # url = "path:/home/melk-pc/haskell/godsays";
