@@ -445,6 +445,13 @@
   (setq org-roam-db-autosync-mode t)
 )
 
+;; wide org tables get redrawn to fit the window with cell text wrapped inside each column
+;; its only a display overlay, the file is untouched and the raw table comes back while point is in it
+;; org-table-wrap isnt on any archive so programs/emacs.nix builds it, hence ensure nil
+(use-package org-table-wrap
+  :ensure nil
+  :hook (org-mode . org-table-wrap-mode))
+
 (use-package wgsl-mode
   :ensure t
   :defer t)

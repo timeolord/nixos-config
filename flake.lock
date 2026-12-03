@@ -1472,6 +1472,22 @@
         "type": "github"
       }
     },
+    "org-table-wrap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794312082,
+        "narHash": "sha256-VIsCWFEn/m+ClS0q/d6GvS1oE6zyezxuykScEFmBnSM=",
+        "owner": "benthamite",
+        "repo": "org-table-wrap",
+        "rev": "a13daf6a3884741ee8dc89597f88efd4132288e9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "benthamite",
+        "repo": "org-table-wrap",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -1505,6 +1521,7 @@
         "hyprland-plugins": "hyprland-plugins",
         "nixos-generators": "nixos-generators",
         "nixpkgs": "nixpkgs_3",
+        "org-table-wrap": "org-table-wrap",
         "rust-overlay": "rust-overlay",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
