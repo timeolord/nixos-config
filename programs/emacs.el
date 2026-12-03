@@ -448,9 +448,33 @@
 ;; wide org tables get redrawn to fit the window with cell text wrapped inside each column
 ;; its only a display overlay, the file is untouched and the raw table comes back while point is in it
 ;; org-table-wrap isnt on any archive so programs/emacs.nix builds it, hence ensure nil
+(defvar org_table_wrap_rows nil
+  "rows of the table being wrapped, caught so column widths can see the words")
+
+(defun org_table_wrap_longest_words (rows ncols)
+  "longest word in each column, capped at 15 so one giant word cant hog the table"
+  (seq-reduce (lambda (acc row)
+                (if (listp row)
+                    (cl-map 'vector (lambda (w cell) (max w (min 15 (seq-reduce #'max (mapcar #'string-width (split-string cell)) 0))))
+                            acc (append row (make-list (max 0 (- ncols (length row))) "")))
+                  acc))
+              rows (make-vector ncols 0)))
+
+(defun org_table_wrap_word_floor (widths)
+  "stretch columns to fit their longest word, then take the extra back from the widest ones"
+  (let ((floored (cl-map 'vector #'max widths (org_table_wrap_longest_words org_table_wrap_rows (length widths)))))
+    (dotimes (_ (- (seq-reduce #'+ floored 0) (seq-reduce #'+ widths 0)) floored)
+      (let ((i (seq-position floored (seq-max floored)))) (aset floored i (1- (aref floored i)))))))
+
+;; the stock allocation is purely proportional so short columns get chopped mid word (statu|s),
+;; these advices make sure each column fits its longest word first
 (use-package org-table-wrap
   :ensure nil
-  :hook (org-mode . org-table-wrap-mode))
+  :hook (org-mode . org-table-wrap-mode)
+  :custom (org-table-wrap-width-fraction 0.95)
+  :config
+  (advice-add 'org-table-wrap--parse-table :filter-return (lambda (rows) (setq org_table_wrap_rows rows)))
+  (advice-add 'org-table-wrap--allocate-widths :filter-return #'org_table_wrap_word_floor))
 
 (use-package wgsl-mode
   :ensure t
