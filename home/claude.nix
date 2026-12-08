@@ -11,6 +11,8 @@ let
     I use NixOS, so for all dependencies make sure there is a flake.nix, along with a .envrc with "use flake". All comments should be lowercase written informally, without the use of any dashes. I prefer concise one liners and functional programming patterns. I prefer to use the languages Rust, Zig, and Haskell. I want functions to be named in snakecase. I use fish instead of bash. In Zig I do not want any default values to be used. If a default value is needed, a constructor should be used instead. Please avoid AI mannerisms, like em dashes, emojis, and unnecessary bolding, just use headers and text, with code snippets if necessary.
 
     Whenever starting a new project, use the icm-architect skill and follow ICM (Interpretable Context Methodology) principles to lay out the workspace: a small routing AGENTS.md at the root, one folder per job, numbered folders where order matters, a CONTEXT.md contract in every working folder, reference material kept apart from outputs, and a check at the end of every step.
+
+    Use atomic commits, one per logical change, each with a single lowercase sentence that minimally describes the change. Never add any Claude or AI attribution to commits or pull requests, including Co-Authored-By trailers or "generated with" notes.
   '';
 in
 {
