@@ -1,0 +1,40 @@
+# keeps TODO.md and the github issues in step, see .github/CONTEXT.md
+name: todo sync
+
+on:
+  push:
+    branches: [main]
+    paths: [TODO.md]
+  issues:
+    types: [opened, edited, closed, reopened, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# one run at a time so two syncs never race on TODO.md
+concurrency:
+  group: todo-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: sync and commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          message=$(python3 -I .github/scripts/todo_sync.py ${{ github.event_name }})
+          [ -z "$message" ] && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "$message" -- TODO.md
+          for attempt in 1 2 3; do git push -q && exit 0; git pull -q --rebase; done
+          exit 1
