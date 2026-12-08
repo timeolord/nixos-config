@@ -16,6 +16,7 @@
     ./programs/mpv.nix
     ./programs/git-sync.nix
     ./programs/ssh/ssh.nix
+    ./programs/gh.nix
     ./programs/spelling.nix
     ./programs/emacs.nix
     ./programs/strawberry/strawberry.nix
@@ -65,7 +66,6 @@
     appimage-run
     vlc
     syspower
-    gh
     jre
     dust
     nautilus
