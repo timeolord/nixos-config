@@ -32,12 +32,12 @@
       url = "github:nix-community/emacs-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # not packaged anywhere, programs/emacs.nix builds it to wrap org table cells
+    # not packaged anywhere, home/emacs builds it to wrap org table cells
     org-table-wrap = {
       url = "github:benthamite/org-table-wrap";
       flake = false;
     };
-    # agent skill, linked into claude and codex by programs/skills.nix
+    # agent skill, linked into claude and codex by skills/default.nix
     icm-architect = {
       url = "github:RinDig/icm-architect";
       flake = false;
@@ -120,19 +120,19 @@
         { userName, include-hardware }:
         let
           arguments = { inherit inputs userName; };
-          user-module = ./${userName}.nix;
-          hardware-module = ./hardware-configuration-${userName}.nix;
+          user-module = ./hosts/${userName};
+          hardware-module = ./hosts/${userName}/hardware.nix;
         in
         {
           inherit system;
           specialArgs = arguments;
           modules = [
             { nixpkgs = { inherit overlays; }; }
-            ./config.nix
-            ./rebuild-tools.nix
+            ./system/config.nix
+            ./tools
             inputs.stylix.nixosModules.stylix
             ./styles
-            ./hyprland/hyprland.nix
+            ./desktop/hyprland.nix
             user-module
             home-manager.nixosModules.home-manager
             {
@@ -140,7 +140,7 @@
               home-manager.backupFileExtension = "backup";
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.users.${userName} = (import ./home.nix);
+              home-manager.users.${userName} = (import ./home);
             }
             sops-nix.nixosModules.sops
           ]
