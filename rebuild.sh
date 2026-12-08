@@ -25,7 +25,7 @@ function ensure_keys
             set system_ready 1
         end
     end
-    if check_secrets "$home_key" secrets/id_rsa secrets/aw-watcher-steam.toml
+    if check_secrets "$home_key" secrets/id_rsa secrets/aw-watcher-steam.toml secrets/gh-token
         set home_ready 1
     end
     if test $system_ready -eq 1; and test $home_ready -eq 1
@@ -40,7 +40,7 @@ function ensure_keys
     chmod 700 "$key_dir"; or return 1
     age --decrypt --output "$key_dir/key" secrets/age-key.txt.age; or return 1
     chmod 600 "$key_dir/key"; or return 1
-    if not check_secrets "$key_dir/key" secrets/user-password secrets/id_rsa secrets/aw-watcher-steam.toml
+    if not check_secrets "$key_dir/key" secrets/user-password secrets/id_rsa secrets/aw-watcher-steam.toml secrets/gh-token
         echo "the restored key cannot decrypt all configured secrets." >&2
         return 1
     end

@@ -14,8 +14,8 @@ subvolume:
     age -d secrets/age-key.txt.age | sudo tee /var/lib/sops-nix/key.txt > /dev/null
     sudo chmod 400 /var/lib/sops-nix/key.txt
 
-home manager secrets (the ssh private key and the steam activitywatch
-configuration) are decrypted as the user, so the key also goes in the home
+home manager secrets (the ssh private key, the steam activitywatch
+configuration, and the github token) are decrypted as the user, so the key also goes in the home
 config dir:
 
     mkdir -p ~/.config/sops/age
@@ -58,6 +58,27 @@ private key is encrypted at secrets/id_rsa. home manager places it at
 ~/.ssh/id_rsa with mode 0400, using ~/.config/sops/age/keys.txt to decrypt it.
 on a new machine clone this repo over https first (it is public), restore
 the age key as above, then rebuild to get the ssh key back.
+
+github cli token
+================
+
+gh logs in from a personal access token encrypted at secrets/gh-token.
+programs/gh.nix wraps gh so the wrapper reads the decrypted token and passes
+it to gh as GH_TOKEN, only when GH_TOKEN isn't already set. the token never
+lands in every shell's environment. gh auth login and logout do nothing
+useful while this is in place.
+
+make a token at github.com/settings/tokens (classic with repo, read:org, and
+gist covers everything gh does). then, from the repo root, encrypt it
+without the token touching shell history or a plaintext file:
+
+    read -s -P "token: " t; printf %s $t | sops encrypt --input-type binary --output-type binary --filename-override secrets/gh-token /dev/stdin > secrets/gh-token; set -e t
+    git add secrets/gh-token
+
+the git add matters because a git flake can't see untracked files. then
+rebuild and check with gh auth status. give the token an expiry you're fine
+with; when it runs out, put the new one in with sops edit secrets/gh-token
+and rebuild.
 
 configuration layout
 ====================
