@@ -37,6 +37,11 @@
       url = "github:benthamite/org-table-wrap";
       flake = false;
     };
+    # agent skill, linked into claude and codex by programs/skills.nix
+    icm-architect = {
+      url = "github:RinDig/icm-architect";
+      flake = false;
+    };
     godsays-flake = {
       url = "github:timeolord/godsays-haskell";
       # url = "path:/home/melk-pc/haskell/godsays";
