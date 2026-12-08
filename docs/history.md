@@ -276,3 +276,7 @@ the repo was reorganised following the icm-architect method: AGENTS.md routes, C
 todo sync on 2026/12/08
 
 TODO.md is the ground truth for planned work and syncs both ways with the github issues through .github/workflows/todo-sync.yml and .github/scripts/todo_sync.py. the eight open issues (#4, #5, #7, #8, #9, #11, #12, #13) were copied in with their numbers, and the six unnumbered tasks found during the restructure become issues on the first push run. the pure sync functions passed .github/scripts/test_todo_sync.py against a fake client; the workflow itself has not run yet.
+
+commit style prompt on 2026/12/08
+
+home/claude.nix now asks agents for atomic commits with one lowercase sentence each and no claude or ai attribution in commits or pull requests. it reaches ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md on the next rebuild.
