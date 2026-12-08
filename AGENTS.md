@@ -16,7 +16,8 @@ NixOS and Home Manager configuration for melk-pc, melkmobile, melk-lab, melktogo
 | `tools/` | rebuild-system and the packaged helper commands | `tools/CONTEXT.md` |
 | `secrets/` | sops encrypted secrets and the wrapped age key | `secrets/CONTEXT.md` |
 | `wallpapers/` | paintings used by the styles | `wallpapers/README.md` |
-| `TODO.md` | open work, the ground truth for what is planned | when picking up or finishing a task |
+| `TODO.md` | open work, the ground truth for what is planned, synced with github issues | when picking up or finishing a task |
+| `.github/` | the TODO.md and issues sync workflow | `.github/CONTEXT.md` |
 | `docs/history.md` | dated change log with verification details | only when digging into past changes |
 | `README.md` | manual recovery and fresh install steps for the owner | when bootstrapping or recovering |
 
