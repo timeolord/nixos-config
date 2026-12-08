@@ -1185,6 +1185,22 @@
         "type": "github"
       }
     },
+    "icm-architect": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792808383,
+        "narHash": "sha256-cWdUgG8R+b+eanioSQ1Ovf+i4YEwimegqGHUPC3TMkE=",
+        "owner": "RinDig",
+        "repo": "icm-architect",
+        "rev": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "RinDig",
+        "repo": "icm-architect",
+        "type": "github"
+      }
+    },
     "iserv-proxy": {
       "flake": false,
       "locked": {
@@ -1519,6 +1535,7 @@
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "hyprland-plugins": "hyprland-plugins",
+        "icm-architect": "icm-architect",
         "nixos-generators": "nixos-generators",
         "nixpkgs": "nixpkgs_3",
         "org-table-wrap": "org-table-wrap",

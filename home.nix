@@ -10,6 +10,7 @@
     inputs.sops-nix.homeManagerModules.sops
     ./programs/fish/fish.nix
     ./programs/claude.nix
+    ./programs/skills.nix
     ./programs/discord.nix
     ./programs/anki.nix
     ./programs/activitywatch.nix
