@@ -18,6 +18,7 @@
     ./git-sync
     ./ssh
     ./gh.nix
+    ./todoist.nix
     ./spelling
     ./emacs
     ./strawberry

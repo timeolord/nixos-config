@@ -280,3 +280,7 @@ TODO.md is the ground truth for planned work and syncs both ways with the github
 commit style prompt on 2026/12/08
 
 home/claude.nix now asks agents for atomic commits with one lowercase sentence each and no claude or ai attribution in commits or pull requests. it reaches ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md on the next rebuild.
+
+todoist sync on 2026/12/10
+
+home/todoist.nix adds a user service and five minute timer on melkmobile that run ~/notes/goals-graph/todoist.fish, which keeps a todoist project matching ~/notes/goals.org. it stays off until secrets/todoist-token exists. all five hosts evaluated without the token, and the melkmobile home generation built with a fake one in a copy. the script passed against a fake todoist server. nothing was activated and it has not talked to the real todoist yet.

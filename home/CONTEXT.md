@@ -12,6 +12,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 | `git-sync/` | syncs ~/notes, ~/language-learning, ~/activity-data and ~/website, installs `pre-commit` into them |
 | `activitywatch.nix`, `mpv.nix` | activity tracking, a steam watcher and an mpv logger |
 | `anki.nix` | anki with spacy and the french model |
+| `todoist.nix` | syncs ~/notes/goals.org with todoist every five minutes, on melkmobile only, once `secrets/todoist-token` exists. the script is `~/notes/goals-graph/todoist.fish` |
 | `ssh/`, `gh.nix` | ssh key and github token from `../secrets` |
 | `python/startup.py` | python repl prompt, found through PYTHONSTARTUP |
 | `discord.nix` | stock discord |
