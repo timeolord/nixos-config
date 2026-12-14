@@ -25,6 +25,12 @@ in
       tui = "fullscreen";
       theme = "dark";
       idleCompaction = false;
+      # empty strings and no session url, so claude suggests no co authored trailer or generated with note
+      attribution = {
+        commit = "";
+        pr = "";
+        sessionUrl = false;
+      };
     };
   };
   home.file.".codex/AGENTS.md".text = prompt;

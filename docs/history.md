@@ -288,3 +288,7 @@ home/todoist.nix adds a user service and five minute timer on melkmobile that ru
 claude settings on 2026/12/11
 
 home/claude.nix now manages ~/.claude/settings.json with the existing model, tui and theme values plus idleCompaction off, replacing two commented out attempts. AGENTS.md now says system and setting changes made from this repo must be reproducible and controlled by nixos. all five hosts evaluated; nothing was built or activated.
+
+claude attribution off on 2026/12/13
+
+home/claude.nix sets attribution in ~/.claude/settings.json to empty commit and pr text with no session url, so claude code stops suggesting a co authored trailer or a generated with note. the melkmobile home file evaluated to the new json; nothing was built or activated.
