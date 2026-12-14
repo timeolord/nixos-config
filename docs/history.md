@@ -306,3 +306,7 @@ home/goals.nix also declares secrets/goals-github-token and, on melkmobile, a tw
 goals sync combined on 2026/12/14
 
 home/todoist.nix is folded into home/goals.nix. one goals-sync service and two minute timer on melkmobile run todoist.fish then goals.fish latest, so check offs land in goals.org before the page is redrawn; a todoist failure still lets the publish run. TODOIST_STATE keeps the old goals-todoist path so handled check offs carry over. the old goals-todoist and goals-publish units go away. hosts evaluated, and melkmobile again with fake secrets; nothing was built or activated.
+
+goals-sync path fix on 2026/12/14
+
+home/goals.nix bound a fish command string as fish in its let, which shadowed pkgs.fish inside the with pkgs path list, so the service PATH held the command string and jq was not found. the binding is now run_fish; the evaluated PATH lists every package. nothing was activated.
