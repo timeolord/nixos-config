@@ -5,7 +5,7 @@ let
   todoist_token = ../secrets/todoist-token;
   has = builtins.pathExists;
   goals_graph = "${config.home.homeDirectory}/notes/goals-graph";
-  fish = "${pkgs.fish}/bin/fish --no-config";
+  run_fish = "${pkgs.fish}/bin/fish --no-config";
 in
 # everything around ~/notes/goals.org: the encrypted page at melkyway.ca/goals and the todoist sync.
 # goals.org itself is read and written on github with a fine grained token (contents read and write
@@ -62,8 +62,8 @@ lib.mkMerge [
           "TODOIST_STATE=%S/goals-todoist/seen"
         ];
         # the dash lets a todoist outage still publish
-        ExecStart = lib.optional (has todoist_token) "-${fish} ${goals_graph}/todoist.fish"
-          ++ [ "${fish} ${goals_graph}/goals.fish latest" ];
+        ExecStart = lib.optional (has todoist_token) "-${run_fish} ${goals_graph}/todoist.fish"
+          ++ [ "${run_fish} ${goals_graph}/goals.fish latest" ];
         TimeoutStartSec = "6min";
       };
     };
