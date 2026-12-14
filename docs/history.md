@@ -298,3 +298,11 @@ home/claude.nix sets attribution in ~/.claude/settings.json to empty commit and 
 goals page password on 2026/12/14
 
 home/goals.nix declares secrets/goals-password and exports GOALS_PASSWORD_FILE for ~/notes/goals-graph/goals.fish publish, which encrypts the goals graph with it and force pushes the result to the timeolord/goals pages repo for melkyway.ca/goals. it stays off until the secret exists. hosts evaluated as listed below; nothing was built or activated.
+
+goals page editing on 2026/12/14
+
+home/goals.nix also declares secrets/goals-github-token and, on melkmobile, a two minute goals-publish timer running ~/notes/goals-graph/goals.fish latest, which republishes melkyway.ca/goals when goals.org on github changes. home/todoist.nix passes the same token to todoist.fish, which now reads and writes goals.org through github's contents api with a sha check, the same way the page does, so neither can write over the other. the todoist service waits for the github token, so it is off until that secret exists. hosts evaluated, and melkmobile evaluated again with fake secrets through a path flake; nothing was built or activated.
+
+goals sync combined on 2026/12/14
+
+home/todoist.nix is folded into home/goals.nix. one goals-sync service and two minute timer on melkmobile run todoist.fish then goals.fish latest, so check offs land in goals.org before the page is redrawn; a todoist failure still lets the publish run. TODOIST_STATE keeps the old goals-todoist path so handled check offs carry over. the old goals-todoist and goals-publish units go away. hosts evaluated, and melkmobile again with fake secrets; nothing was built or activated.
