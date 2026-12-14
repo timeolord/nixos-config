@@ -19,6 +19,7 @@
     ./ssh
     ./gh.nix
     ./todoist.nix
+    ./goals.nix
     ./spelling
     ./emacs
     ./strawberry

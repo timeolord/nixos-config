@@ -9,6 +9,7 @@ One job: every secret, encrypted for the single age recipient in `../.sops.yaml`
 | `aw-watcher-steam.toml` | `home/activitywatch.nix` | steam watcher config |
 | `gh-token` | `home/gh.nix` | GH_TOKEN for gh only, never the shell env |
 | `todoist-token` | `home/todoist.nix` | todoist api token for the goals.org sync on melkmobile |
+| `goals-password` | `home/goals.nix` | password for the encrypted page at melkyway.ca/goals |
 | `age-key.txt.age` | bootstrap | the age identity, wrapped with a passphrase |
 
 The system key lives at /var/lib/sops-nix/key.txt (root fs, needed before /home mounts), the home key at ~/.config/sops/age/keys.txt. Restoring them is in `../README.md`.
@@ -22,6 +23,7 @@ Run from the repo root so `.sops.yaml` is found.
 - github token: make a classic token with repo, read:org and gist, then
   `read -s -P "token: " t; printf %s $t | sops encrypt --input-type binary --output-type binary --filename-override secrets/gh-token /dev/stdin > secrets/gh-token; set -e t`
 - todoist token: copy it from todoist's settings under integrations, developer, then the same command with `secrets/todoist-token` in place of both `secrets/gh-token`s
+- goals page password: the gh token command with `secrets/goals-password` in place of both `secrets/gh-token`s, at least 16 characters
 - password: `mkpasswd -m yescrypt | tr -d '\n' > secrets/user-password; sops encrypt --in-place secrets/user-password`
 
 Never commit a plaintext key or decrypted secret, and never print secret values in notes or reports.

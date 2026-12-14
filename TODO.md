@@ -18,3 +18,7 @@ The ground truth for planned work, kept in two way sync with the github issues b
 - [ ] the current style runs `nvidia-smi` in waybar on melktogo, which has no nvidia card (`styles/current.nix`, `desktop/waybar.nix`) (#17)
 - [ ] drop the anki overlay fixes in `flake.nix` (tomlkit wheel, pkg-config, zstd) once nixpkgs carries them (#18)
 - [ ] drop the aw-core peewee 3.18.3 pin in `flake.nix` once aw-core accepts peewee 4 (#19)
+- [ ] make the vespers style change with the time of day (`styles/vespers.nix`)
+- [ ] add word selection to godsays, in its own repo, then update its input in `flake.nix`
+- [ ] set up org babel in emacs (`home/emacs/emacs.el`)
+- [ ] set up french anki on the laptop, syncing its database from the desktop (`home/anki.nix`)

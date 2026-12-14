@@ -285,6 +285,8 @@ todoist sync on 2026/12/10
 
 home/todoist.nix adds a user service and five minute timer on melkmobile that run ~/notes/goals-graph/todoist.fish, which keeps a todoist project matching ~/notes/goals.org. it stays off until secrets/todoist-token exists. all five hosts evaluated without the token, and the melkmobile home generation built with a fake one in a copy. the script passed against a fake todoist server. nothing was activated and it has not talked to the real todoist yet.
 
+the todoist token was added and the sync activated later on 2026/12/10. it has run against the real todoist without errors.
+
 claude settings on 2026/12/11
 
 home/claude.nix now manages ~/.claude/settings.json with the existing model, tui and theme values plus idleCompaction off, replacing two commented out attempts. AGENTS.md now says system and setting changes made from this repo must be reproducible and controlled by nixos. all five hosts evaluated; nothing was built or activated.
@@ -292,3 +294,7 @@ home/claude.nix now manages ~/.claude/settings.json with the existing model, tui
 claude attribution off on 2026/12/13
 
 home/claude.nix sets attribution in ~/.claude/settings.json to empty commit and pr text with no session url, so claude code stops suggesting a co authored trailer or a generated with note. the melkmobile home file evaluated to the new json; nothing was built or activated.
+
+goals page password on 2026/12/14
+
+home/goals.nix declares secrets/goals-password and exports GOALS_PASSWORD_FILE for ~/notes/goals-graph/goals.fish publish, which encrypts the goals graph with it and force pushes the result to the timeolord/goals pages repo for melkyway.ca/goals. it stays off until the secret exists. hosts evaluated as listed below; nothing was built or activated.
