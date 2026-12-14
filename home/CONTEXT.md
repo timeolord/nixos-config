@@ -6,7 +6,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 |---|---|
 | `fish/` | shell, abbreviations (`rb`, `nclean`, `fperm`), prompt, helper functions, fastfetch, `flakeinit` using `tools/flake-templates` |
 | `emacs/` | pgtk emacs built from the use-package declarations in `emacs.el`, run as a daemon; open frames with `emacsclient -c` |
-| `claude.nix` | claude and codex, the shared agent prompt, codex config defaults |
+| `claude.nix` | claude and codex, the shared agent prompt, claude settings, codex config defaults |
 | `spelling/` | hunspell and libreoffice, with `en.pws` as the shared word list |
 | `strawberry/` | music player, with `strawberry.conf` as the shared settings |
 | `git-sync/` | syncs ~/notes, ~/language-learning, ~/activity-data and ~/website, installs `pre-commit` into them |
@@ -25,6 +25,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 
 ## things that bite
 
+- `~/.claude/settings.json` is a read only link built by `claude.nix`, so changes made through `/config` or `/model` do not stick. edit the module instead.
 - clone the four git-sync repos before the first activation, the hooks go inside their `.git`.
 - home sops uses `~/.config/sops/age/keys.txt`, set in `activitywatch.nix`.
 - in emacs, do not wrap an already wrapped emacs; that hid the base16 theme from stylix.

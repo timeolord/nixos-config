@@ -32,6 +32,7 @@ NixOS and Home Manager configuration for melk-pc, melkmobile, melk-lab, melktogo
 
 ## rules for every change
 
+- system and setting changes must be reproducible and controlled by nixos: make them in this repo through a nixos or home manager module, never by editing the live file or running a one off command. if a setting has no module yet, add one; if it can not be managed, say so before changing it
 - read the `CONTEXT.md` of the folder you touch before editing, and update it when behavior or conventions change there
 - when a change is done, append a short dated entry to `docs/history.md` with what was verified, and tick or remove its line in `TODO.md`
 - work found but not done goes into `TODO.md`

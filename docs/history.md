@@ -284,3 +284,7 @@ home/claude.nix now asks agents for atomic commits with one lowercase sentence e
 todoist sync on 2026/12/10
 
 home/todoist.nix adds a user service and five minute timer on melkmobile that run ~/notes/goals-graph/todoist.fish, which keeps a todoist project matching ~/notes/goals.org. it stays off until secrets/todoist-token exists. all five hosts evaluated without the token, and the melkmobile home generation built with a fake one in a copy. the script passed against a fake todoist server. nothing was activated and it has not talked to the real todoist yet.
+
+claude settings on 2026/12/11
+
+home/claude.nix now manages ~/.claude/settings.json with the existing model, tui and theme values plus idleCompaction off, replacing two commented out attempts. AGENTS.md now says system and setting changes made from this repo must be reproducible and controlled by nixos. all five hosts evaluated; nothing was built or activated.
