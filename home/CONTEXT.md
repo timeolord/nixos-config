@@ -12,8 +12,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 | `git-sync/` | syncs ~/notes, ~/language-learning, ~/activity-data and ~/website, installs `pre-commit` into them |
 | `activitywatch.nix`, `mpv.nix` | activity tracking, a steam watcher and an mpv logger |
 | `anki.nix` | anki with spacy and the french model |
-| `todoist.nix` | syncs ~/notes/goals.org with todoist every five minutes, on melkmobile only, once `secrets/todoist-token` exists. the script is `~/notes/goals-graph/todoist.fish` |
-| `goals.nix` | sets GOALS_PASSWORD_FILE for `~/notes/goals-graph/goals.fish publish`, which encrypts the goals graph for melkyway.ca/goals. off until `secrets/goals-password` exists |
+| `goals.nix` | goals.org: GOALS_PASSWORD_FILE and GOALS_GITHUB_TOKEN_FILE for `~/notes/goals-graph/goals.fish publish`, and on melkmobile the two minute goals-sync service, which runs `todoist.fish` then `goals.fish latest` to republish melkyway.ca/goals when goals.org on github changed. both read and write goals.org on github, not ~/notes. needs `secrets/goals-password` and `secrets/goals-github-token`, and skips todoist without `secrets/todoist-token` |
 | `ssh/`, `gh.nix` | ssh key and github token from `../secrets` |
 | `python/startup.py` | python repl prompt, found through PYTHONSTARTUP |
 | `discord.nix` | stock discord |
