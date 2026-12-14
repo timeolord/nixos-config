@@ -17,14 +17,16 @@ let
 in
 {
   home.file.".claude/CLAUDE.md".text = prompt;
-  # home.file.".claude/settings.json".text = ''
-  #   {
-  #     "effortLevel": "medium",
-  #     "env": {
-  #       "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50",
-  #       "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
-  #     }
-  #   }'';
+  # forced because claude writes its own copy and an old backup is in the way
+  home.file.".claude/settings.json" = {
+    force = true;
+    text = builtins.toJSON {
+      model = "opus";
+      tui = "fullscreen";
+      theme = "dark";
+      idleCompaction = false;
+    };
+  };
   home.file.".codex/AGENTS.md".text = prompt;
   home.activation.codex_defaults = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${pkgs.python3.withPackages (ps: [ ps.tomlkit ])}/bin/python3 - <<'PY'
@@ -45,14 +47,6 @@ in
         os.replace(temporary, path)
     PY
   '';
-
-  #   home.file.".claude/settings.json".text = ''
-  # {
-  #   "env": {
-  #     "CLAUDE_CODE_ATTRIBUTION_HEADER": 0
-  #   }
-  # }
-  # '';
 
   home.packages = with pkgs; [
     claude-code
