@@ -1542,6 +1542,7 @@
         "rust-overlay": "rust-overlay",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
+        "tidal-completion": "tidal-completion",
         "zig-overlay": "zig-overlay"
       }
     },
@@ -1709,6 +1710,22 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "tidal-completion": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793950599,
+        "narHash": "sha256-OI8Rj6N1ln14UgM+8b2uhYybvOa5jJSsXK1Y6/n5MEo=",
+        "ref": "refs/heads/main",
+        "rev": "3fac0d3dda8887160f52aa7735eabf8b64719300",
+        "revCount": 6,
+        "type": "git",
+        "url": "https://codeberg.org/pulu/tidal-completion.el"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/pulu/tidal-completion.el"
       }
     },
     "tinted-kitty": {
