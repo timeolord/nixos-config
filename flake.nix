@@ -37,6 +37,11 @@
       url = "github:benthamite/org-table-wrap";
       flake = false;
     };
+    # not packaged anywhere, home/tidal.nix builds it for tidal completion in emacs
+    tidal-completion = {
+      url = "git+https://codeberg.org/pulu/tidal-completion.el";
+      flake = false;
+    };
     # agent skill, linked into claude and codex by skills/default.nix
     icm-architect = {
       url = "github:RinDig/icm-architect";
