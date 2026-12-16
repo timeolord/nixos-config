@@ -310,3 +310,11 @@ home/todoist.nix is folded into home/goals.nix. one goals-sync service and two m
 goals-sync path fix on 2026/12/14
 
 home/goals.nix bound a fish command string as fish in its let, which shadowed pkgs.fish inside the with pkgs path list, so the service PATH held the command string and jq was not found. the binding is now run_fish; the evaluated PATH lists every package. nothing was activated.
+
+goals page reads goals.org live on 2026/12/14
+
+the goals page now reads goals.org from github itself and parses it with goals.zig built to webassembly, so the sealed bundle only holds the github token and the page is republished only when its code changes. goals-sync is back to only running todoist.fish, without graphviz, fonts or the page password; the publish stamp under %S/goals-publish is no longer used. hosts evaluated; nothing was activated.
+
+tidal cycles on 2026/12/15
+
+home/tidal.nix installs tidal-cycles-full from nixpkgs (ghc with tidal, supercollider with sc3 plugins, superdirt, vowel and dirt samples as quarks) and shadows its superdirt-start with one run through pw-jack, since scsynth needs jack and services.pipewire.jack.enable is deprecated. emacs gets tidal.el for .tidal files, pointed at the package's ghci and BootTidal.hs. all hosts evaluated, melkmobile built, the emacs default.el holds the tidal block and ghci loads Sound.Tidal.Context and renders a pattern. superdirt was not booted and nothing was activated.

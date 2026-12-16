@@ -22,6 +22,7 @@
     ./spelling
     ./emacs
     ./strawberry
+    ./tidal.nix
   ];
 
   home.username = userName;
