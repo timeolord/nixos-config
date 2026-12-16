@@ -10,6 +10,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 | `spelling/` | hunspell and libreoffice, with `en.pws` as the shared word list |
 | `strawberry/` | music player, with `strawberry.conf` as the shared settings |
 | `git-sync/` | syncs ~/notes, ~/language-learning, ~/activity-data and ~/website, installs `pre-commit` into them |
+| `nucleofuge-sync/` | every five minutes rebases ~/nucleofuge onto origin/main and pushes, only when no tracked file is changed and git isnt mid rebase or merge. never commits, so the goals page edits to todo.org come in without breaking atomic commits. a conflicting rebase is aborted and the service fails |
 | `activitywatch.nix`, `mpv.nix` | activity tracking, a steam watcher and an mpv logger |
 | `anki.nix` | anki with spacy and the french model |
 | `goals.nix` | goals.org: GOALS_PASSWORD_FILE and GOALS_GITHUB_TOKEN_FILE for `~/notes/goals-graph/goals.fish publish`, and on melkmobile the two minute goals-sync service running `todoist.fish`, which reads and writes goals.org on github, not ~/notes. the page reads goals.org from github too, so `goals.fish publish` is only for page changes. the sync needs `secrets/goals-github-token` and `secrets/todoist-token` |

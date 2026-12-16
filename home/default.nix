@@ -16,6 +16,7 @@
     ./activitywatch.nix
     ./mpv.nix
     ./git-sync
+    ./nucleofuge-sync
     ./ssh
     ./gh.nix
     ./goals.nix
