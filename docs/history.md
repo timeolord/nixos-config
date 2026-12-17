@@ -318,3 +318,7 @@ the goals page now reads goals.org from github itself and parses it with goals.z
 tidal cycles on 2026/12/15
 
 home/tidal.nix installs tidal-cycles-full from nixpkgs (ghc with tidal, supercollider with sc3 plugins, superdirt, vowel and dirt samples as quarks) and shadows its superdirt-start with one run through pw-jack, since scsynth needs jack and services.pipewire.jack.enable is deprecated. emacs gets tidal.el for .tidal files, pointed at the package's ghci and BootTidal.hs. all hosts evaluated, melkmobile built, the emacs default.el holds the tidal block and ghci loads Sound.Tidal.Context and renders a pattern. superdirt was not booted and nothing was activated.
+
+smallest change rules in the agent prompt on 2026/12/16
+
+home/claude.nix adds a paragraph to the shared prompt, trimmed from the ponytail skill: smallest complete change, reuse before new code, no unasked abstractions or dependencies, a test for non trivial logic, never cut validation, security or accessibility, and a closing line on what was skipped. it states that the rest of the prompt counts as asked for, so the flake, ICM layout and zig constructors are kept. all hosts evaluated and the melkmobile CLAUDE.md text holds the paragraph; nothing was activated.
