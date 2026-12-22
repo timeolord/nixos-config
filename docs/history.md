@@ -330,3 +330,7 @@ home/claude.nix installs claude code from the new sadjow/claude-code-nix input i
 writable claude settings on 2026/12/22
 
 home/claude.nix no longer links ~/.claude/settings.json from the store. an activation step after linkGeneration merges the same listed keys (model, tui, theme, idleCompaction, attribution) into a writable file and keeps every other key, so /effort can save. the generated script was run against a scratch folder: a missing file is created, extra keys survive, listed keys are reset, a second run writes nothing, and invalid json fails without touching the file. the melkmobile home generation built and all five hosts evaluated with --no-write-lock-file. nothing was activated, so /effort itself was not tried.
+
+rebuild preflight removed on 2026/12/22
+
+rb no longer dry runs the build or asks before large local builds. tools/rebuild-preflight.py, its size cache and the REBUILD_PREFLIGHT wiring are gone, along with REBUILD_SIZE_LIMIT_MIB and REBUILD_FORCE_PLAN. the age key checks stay. the size cache path is ignored because each host runs its previously installed rb once more, which recreates the file. the generated rebuild-system built and passed a fish syntax check, and all five hosts evaluated with --no-write-lock-file. nothing was activated.

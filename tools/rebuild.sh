@@ -106,11 +106,6 @@ function main
     if not set -q REBUILD_TRUSTED_KEYS
         set -gx REBUILD_TRUSTED_KEYS (nix eval --raw --no-write-lock-file --apply 'builtins.concatStringsSep " "' "$flake_root#nixosConfigurations.$USER.config.nix.settings.trusted-public-keys"); or return 1
     end
-    set -l preflight /etc/nixos/tools/rebuild-preflight.py
-    if set -q REBUILD_PREFLIGHT
-        set preflight "$REBUILD_PREFLIGHT"
-    end
-    python3 "$preflight" "$flake_root#nixosConfigurations.$USER"; or return 1
     if set -q REBUILD_SUBSTITUTERS; and test -n "$REBUILD_SUBSTITUTERS"
         set -a rebuild_args --option extra-substituters "$REBUILD_SUBSTITUTERS"
     end
