@@ -6,7 +6,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 |---|---|
 | `fish/` | shell, abbreviations (`rb`, `nclean`, `fperm`), prompt, helper functions, fastfetch, `flakeinit` using `tools/flake-templates` |
 | `emacs/` | pgtk emacs built from the use-package declarations in `emacs.el`, run as a daemon; open frames with `emacsclient -c` |
-| `claude.nix` | claude and codex, the shared agent prompt, claude settings, codex config defaults |
+| `claude.nix` | claude (from the claude-code input) and codex, the shared agent prompt, claude settings, codex config defaults |
 | `spelling/` | hunspell and libreoffice, with `en.pws` as the shared word list |
 | `strawberry/` | music player, with `strawberry.conf` as the shared settings |
 | `git-sync/` | syncs ~/notes, ~/language-learning, ~/activity-data and ~/website, installs `pre-commit` into them |

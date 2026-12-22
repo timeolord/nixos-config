@@ -24,6 +24,11 @@
     codex = {
       url = "github:sadjow/codex-cli-nix";
     };
+    # tracks claude code releases faster than nixpkgs, just wraps the official binary
+    claude-code = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

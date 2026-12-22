@@ -57,7 +57,7 @@ in
   '';
 
   home.packages = with pkgs; [
-    claude-code
+    inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.codex.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

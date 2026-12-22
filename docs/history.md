@@ -322,3 +322,7 @@ home/tidal.nix installs tidal-cycles-full from nixpkgs (ghc with tidal, supercol
 smallest change rules in the agent prompt on 2026/12/16
 
 home/claude.nix adds a paragraph to the shared prompt, trimmed from the ponytail skill: smallest complete change, reuse before new code, no unasked abstractions or dependencies, a test for non trivial logic, never cut validation, security or accessibility, and a closing line on what was skipped. it states that the rest of the prompt counts as asked for, so the flake, ICM layout and zig constructors are kept. all hosts evaluated and the melkmobile CLAUDE.md text holds the paragraph; nothing was activated.
+
+claude code flake on 2026/12/22
+
+home/claude.nix installs claude code from the new sadjow/claude-code-nix input instead of nixpkgs, which lagged at 2.1.347. the input follows the root nixpkgs; its package only fetches the official native binary, so its cachix cache was not added. all five hosts evaluated with --no-write-lock-file, melkmobile resolves claude-code-2.1.355 and the upstream package built and ran. flake.lock was not written and nothing was activated.
