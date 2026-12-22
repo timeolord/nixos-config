@@ -27,7 +27,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 
 ## things that bite
 
-- `~/.claude/settings.json` is a read only link built by `claude.nix`, so changes made through `/config` or `/model` do not stick. edit the module instead.
+- `~/.claude/settings.json` is a writable file. each activation resets only the keys listed in `claude.nix`, anything else, like the level saved by `/effort`, is left to claude and is not shared between hosts. a listed key changed through `/config` or `/model` lasts until the next activation.
 - clone the four git-sync repos before the first activation, the hooks go inside their `.git`.
 - home sops uses `~/.config/sops/age/keys.txt`, set in `activitywatch.nix`.
 - in emacs, do not wrap an already wrapped emacs; that hid the base16 theme from stylix.

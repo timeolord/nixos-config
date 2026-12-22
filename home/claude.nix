@@ -19,22 +19,41 @@ let
 in
 {
   home.file.".claude/CLAUDE.md".text = prompt;
-  # forced because claude writes its own copy and an old backup is in the way
-  home.file.".claude/settings.json" = {
-    force = true;
-    text = builtins.toJSON {
-      model = "opus";
-      tui = "fullscreen";
-      theme = "dark";
-      idleCompaction = false;
-      # empty strings and no session url, so claude suggests no co authored trailer or generated with note
-      attribution = {
-        commit = "";
-        pr = "";
-        sessionUrl = false;
-      };
-    };
-  };
+  # only these keys are reset on a rebuild, claude owns the rest of the file so /effort and /config can save
+  home.activation.claude_defaults =
+    let
+      defaults = pkgs.writeText "claude-defaults.json" (builtins.toJSON {
+        model = "opus";
+        tui = "fullscreen";
+        theme = "dark";
+        idleCompaction = false;
+        # empty strings and no session url, so claude suggests no co authored trailer or generated with note
+        attribution = {
+          commit = "";
+          pr = "";
+          sessionUrl = false;
+        };
+      });
+    in
+    # after linkGeneration so the old read only link is already gone
+    lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run ${pkgs.python3}/bin/python3 - <<'PY'
+      import json
+      import os
+      from pathlib import Path
+
+      path = Path("${config.home.homeDirectory}/.claude/settings.json")
+      path.parent.mkdir(parents=True, exist_ok=True)
+      original = path.read_text() if path.exists() else ""
+      settings = json.loads(original or "{}") | json.loads(Path("${defaults}").read_text())
+      updated = json.dumps(settings, indent=2) + "\n"
+      if updated != original:
+          temporary = path.with_suffix(".json.tmp")
+          temporary.touch(mode=0o600, exist_ok=False)
+          temporary.write_text(updated)
+          os.replace(temporary, path)
+      PY
+    '';
   home.file.".codex/AGENTS.md".text = prompt;
   home.activation.codex_defaults = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${pkgs.python3.withPackages (ps: [ ps.tomlkit ])}/bin/python3 - <<'PY'

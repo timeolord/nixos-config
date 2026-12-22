@@ -326,3 +326,7 @@ home/claude.nix adds a paragraph to the shared prompt, trimmed from the ponytail
 claude code flake on 2026/12/22
 
 home/claude.nix installs claude code from the new sadjow/claude-code-nix input instead of nixpkgs, which lagged at 2.1.347. the input follows the root nixpkgs; its package only fetches the official native binary, so its cachix cache was not added. all five hosts evaluated with --no-write-lock-file, melkmobile resolves claude-code-2.1.355 and the upstream package built and ran. flake.lock was not written and nothing was activated.
+
+writable claude settings on 2026/12/22
+
+home/claude.nix no longer links ~/.claude/settings.json from the store. an activation step after linkGeneration merges the same listed keys (model, tui, theme, idleCompaction, attribution) into a writable file and keeps every other key, so /effort can save. the generated script was run against a scratch folder: a missing file is created, extra keys survive, listed keys are reset, a second run writes nothing, and invalid json fails without touching the file. the melkmobile home generation built and all five hosts evaluated with --no-write-lock-file. nothing was activated, so /effort itself was not tried.
