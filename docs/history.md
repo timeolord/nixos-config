@@ -334,3 +334,7 @@ home/claude.nix no longer links ~/.claude/settings.json from the store. an activ
 rebuild preflight removed on 2026/12/22
 
 rb no longer dry runs the build or asks before large local builds. tools/rebuild-preflight.py, its size cache and the REBUILD_PREFLIGHT wiring are gone, along with REBUILD_SIZE_LIMIT_MIB and REBUILD_FORCE_PLAN. the age key checks stay. the size cache path is ignored because each host runs its previously installed rb once more, which recreates the file. the generated rebuild-system built and passed a fish syntax check, and all five hosts evaluated with --no-write-lock-file. nothing was activated.
+
+gh uses ssh for repos on 2026/12/23
+
+home/gh.nix moves the wrapped gh into programs.gh, which now writes ~/.config/gh/config.yml with git_protocol ssh. before this gh made and cloned repos over https, where git has no login, since only gh sees the token. the co alias is listed because gh only adds it to a config it writes itself. the config file is read only from now on and the old one is kept as config.yml.backup on the first activation. all five hosts evaluated with --no-write-lock-file, the melkmobile config and wrapper built, and that gh cloned a private repo over ssh with its login and alias working. nothing was activated.

@@ -14,7 +14,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 | `activitywatch.nix`, `mpv.nix` | activity tracking, a steam watcher and an mpv logger |
 | `anki.nix` | anki with spacy and the french model |
 | `goals.nix` | goals.org: GOALS_PASSWORD_FILE and GOALS_GITHUB_TOKEN_FILE for `~/notes/goals-graph/goals.fish publish`, and on melkmobile the two minute goals-sync service running `todoist.fish`, which reads and writes goals.org on github, not ~/notes. the page reads goals.org from github too, so `goals.fish publish` is only for page changes. the sync needs `secrets/goals-github-token` and `secrets/todoist-token` |
-| `ssh/`, `gh.nix` | ssh key and github token from `../secrets` |
+| `ssh/`, `gh.nix` | ssh key and github token from `../secrets`. gh.nix also writes the gh config, which makes gh use ssh for repos, so `gh config set` can not save |
 | `python/startup.py` | python repl prompt, found through PYTHONSTARTUP |
 | `discord.nix` | stock discord |
 | `tidal.nix` | tidal cycles from nixpkgs `tidal-cycles-full`, `superdirt-start` wrapped in pw-jack, and tidal.el for `.tidal` files in emacs. run `superdirt-start`, then in a `.tidal` buffer `C-c C-s` starts tidal |
