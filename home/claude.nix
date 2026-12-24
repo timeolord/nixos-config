@@ -27,6 +27,20 @@ in
         tui = "fullscreen";
         theme = "dark";
         idleCompaction = false;
+        # a summary loses the CONTEXT.md contracts read so far, so compacting is only ever done by hand
+        autoCompactEnabled = false;
+        # claude adds what this prints to the context right after a compact
+        hooks.SessionStart = [
+          {
+            matcher = "compact";
+            hooks = [
+              {
+                type = "command";
+                command = "echo 'The conversation was just compacted, so files read earlier are now only summarized. If this project has an AGENTS.md or CONTEXT.md files, reread AGENTS.md and the CONTEXT.md of every folder you are working in before continuing, and follow them over the summary.'";
+              }
+            ];
+          }
+        ];
         # empty strings and no session url, so claude suggests no co authored trailer or generated with note
         attribution = {
           commit = "";

@@ -338,3 +338,11 @@ rb no longer dry runs the build or asks before large local builds. tools/rebuild
 gh uses ssh for repos on 2026/12/23
 
 home/gh.nix moves the wrapped gh into programs.gh, which now writes ~/.config/gh/config.yml with git_protocol ssh. before this gh made and cloned repos over https, where git has no login, since only gh sees the token. the co alias is listed because gh only adds it to a config it writes itself. the config file is read only from now on and the old one is kept as config.yml.backup on the first activation. all five hosts evaluated with --no-write-lock-file, the melkmobile config and wrapper built, and that gh cloned a private repo over ssh with its login and alias working. nothing was activated.
+
+auto compaction off on 2026/12/24
+
+home/claude.nix sets autoCompactEnabled to false among the claude settings reset on activation. the default compacts near 368k tokens of the 1m window, and the CONTEXT.md files read before that only survive as a summary. /compact still works, and a full session now stops with a context limit message until /compact or /clear. with the setting passed to claude 2.1.355, /context no longer reserves the autocompact buffer. all five hosts evaluated with --no-write-lock-file. nothing was activated.
+
+reload hook after a compact on 2026/12/24
+
+home/claude.nix adds a SessionStart hook with the compact matcher, which tells claude to reread AGENTS.md and the CONTEXT.md of the folders it works in. hooks is now a listed key, so hooks added to the live settings file are dropped on activation. with the generated settings, a small haiku session was compacted by hand; the hook ran and claude reread the CONTEXT.md before its next answer. all five hosts evaluated with --no-write-lock-file. nothing was activated.
