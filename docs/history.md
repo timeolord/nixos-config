@@ -380,3 +380,7 @@ melk-vm removed on 2026/12/25
 the windows hosted vm is being replaced by a new workstation without windows, so hosts/melk-vm is gone with its lab and windows shares and its restore script. its special cases in desktop/ (no lock screen, light session) and tools/rebuild.sh (no system key, path flake) went too, which changes nothing for the other hosts.
 
 the three hosts left were evaluated with --no-write-lock-file after these changes: melk-parents kept the same derivation, melk-pc only rebuilds the hyprland file and rebuild-system, and melkmobile also loses the scrub units. the rendered hyprland lua parses and rebuild.sh passes a fish syntax check. nothing was built or activated.
+
+cleanup on 2026/12/25
+
+removed the size cache of the old rebuild preflight, a tracked compiled python file, the flake templates with flakeinit, a cd function that a later one in functions.fish replaced, the stray rb at the end of desktop/syspower.css and the stock commented out options in system/config.nix. the size cache stays ignored at any path until every host has run the new rb. all three hosts evaluated with --no-write-lock-file: melk-parents kept its derivation, and melk-pc and melkmobile only rebuild config.fish and what contains it. the todo sync test passes. nothing was built or activated.
