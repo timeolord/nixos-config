@@ -346,3 +346,11 @@ home/claude.nix sets autoCompactEnabled to false among the claude settings reset
 reload hook after a compact on 2026/12/24
 
 home/claude.nix adds a SessionStart hook with the compact matcher, which tells claude to reread AGENTS.md and the CONTEXT.md of the folders it works in. hooks is now a listed key, so hooks added to the live settings file are dropped on activation. with the generated settings, a small haiku session was compacted by hand; the hook ran and claude reread the CONTEXT.md before its next answer. all five hosts evaluated with --no-write-lock-file. nothing was activated.
+
+scripting tools instead of python on 2026/12/25
+
+the shared prompt in home/claude.nix now tells agents to avoid python for scripts: rg, sed and awk for text, jq for json, fish for glue, mawk only for very large ascii files, and ocaml through run-ocaml for real logic. rust and haskell are no longer listed as preferred languages, only zig. home/default.nix installs jq and mawk. tools/run-ocaml.fish compiles a script with ocamlopt in a mktemp dir and execs it, with its own ocaml and gcc on PATH. it never deletes the dir, since the stock tmp.conf clears anything in /tmp older than 10 days. the built helper passed arguments, stdin and exit codes through, linked str and unix, and failed properly on a type error and a missing file. all five hosts evaluated with --no-write-lock-file. nothing was activated.
+
+naming rules in the prompt on 2026/12/25
+
+the shared prompt in home/claude.nix now asks for verbose, self descriptive and unambiguous names, and says concise is about the logic and not the names. the rules come from the renames nucleofuge needed, like Solved to RouteTable and Doc to SchemeDocument. plans now list each new type, module and file name so they can be corrected before code is written. all five hosts evaluated with --no-write-lock-file. nothing was activated.

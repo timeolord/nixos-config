@@ -80,6 +80,9 @@
     vhs
     obs-studio
     ffmpeg
+    # scripting tools the agent prompt in claude.nix points at
+    jq
+    mawk
     # cabal-install
     # is this memes or maybe this will be good actually.
     # powershell

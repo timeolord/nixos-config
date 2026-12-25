@@ -17,6 +17,7 @@ let
     latex-watch = [ texliveFull ];
     dunst-reload = [ procps notify-desktop ];
     fix-permissions = [ acl ];
+    run-ocaml = [ ocaml gcc ];
   };
   make_helper = name: deps: pkgs.writers.writeFishBin name
     ("set -p PATH ${lib.makeBinPath deps}\n" + builtins.readFile ./${name}.fish);

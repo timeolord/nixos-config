@@ -23,6 +23,7 @@ Each `<name>.fish` here becomes a command; its runtime packages are listed in `h
 | `gparted-root` | grants root x access and starts gparted |
 | `latex-watch` | `latexmk` continuously in the current dir; emacs calls it |
 | `dunst-reload` | restarts dunst and sends test notifications |
+| `run-ocaml` | compiles an ocaml script in a temp dir and runs it with the remaining arguments, str and unix are linked in |
 
 `flake-templates/` holds the haskell and python flakes used by fish `flakeinit`.
 
