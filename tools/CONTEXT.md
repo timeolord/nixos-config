@@ -1,6 +1,6 @@
 # tools, rebuild and helper commands
 
-One job: commands installed system wide by `default.nix`, plus the project flake templates.
+One job: commands installed system wide by `default.nix`.
 
 ## rebuild-system (`rb`)
 
@@ -24,8 +24,6 @@ Each `<name>.fish` here becomes a command; its runtime packages are listed in `h
 | `latex-watch` | `latexmk` continuously in the current dir; emacs calls it |
 | `dunst-reload` | restarts dunst and sends test notifications |
 | `run-ocaml` | compiles an ocaml script in a temp dir and runs it with the remaining arguments, str and unix are linked in |
-
-`flake-templates/` holds the haskell and python flakes used by fish `flakeinit`.
 
 ## check
 

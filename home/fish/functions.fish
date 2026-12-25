@@ -15,32 +15,6 @@ function cd -a dir
     end
     ls
 end
-function flakeinit -a project_name lang_name
-    mkdir $project_name
-    cd $project_name
-    switch $lang_name
-        case haskell
-            set -f flake_template $(load-flake-template haskell.nix)
-        case python
-            set -f flake_template $(load-flake-template python.nix)
-        case '*'
-            echo "Invalid Language"
-            cd ..
-            rm -rf $project_name
-            return 1
-    end
-    set flake_template $(string replace -a \"__project_name\" \"$project_name\" $flake_template)
-    echo $flake_template > flake.nix
-    echo "use flake\n git pull" > .envrc
-    echo ".direnv" > .gitignore
-    git init
-    git add -A
-    direnv allow .
-    nixfmt flake.nix
-end
-function load-flake-template -a flake_name
-    echo $(cat /etc/nixos/tools/flake-templates/$flake_name)
-end
 function cd
     builtin cd $argv
     and ls
