@@ -2,3 +2,4 @@
 result
 # an installed rb from before the preflight removal still writes this once, drop when all hosts are rebuilt
 rebuild-size-cache.json
+__pycache__/
