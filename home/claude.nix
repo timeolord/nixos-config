@@ -87,7 +87,7 @@ in
     settings = tomlkit.parse(original)
     settings.update(sandbox_mode="workspace-write", approval_policy="on-request", approvals_reviewer="auto_review")
     # the sandbox only lets trash-put move files into folders listed here
-    settings.setdefault("sandbox_workspace_write", tomlkit.table())["writable_roots"] = ["${config.xdg.dataHome}/Trash", "/.Trash"]
+    settings.setdefault("sandbox_workspace_write", tomlkit.table())["writable_roots"] = ["${config.xdg.dataHome}/Trash", "/.trash"]
     updated = tomlkit.dumps(settings)
     if updated != original:
         temporary = path.with_suffix(".toml.tmp")
