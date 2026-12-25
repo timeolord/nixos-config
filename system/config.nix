@@ -279,6 +279,9 @@
     dates = "weekly";
   };
 
+  # where home is its own volume, trash-put needs a sticky folder here for files outside of it, like in /tmp
+  systemd.tmpfiles.rules = [ "d /.Trash 1777 root root -" ];
+
   # btrfs auto scrub to ensure file integrity, only where root is btrfs since it fails on anything else
   services.btrfs.autoScrub = {
     enable = config.fileSystems."/".fsType == "btrfs";

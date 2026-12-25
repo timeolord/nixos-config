@@ -24,6 +24,7 @@
     ./emacs
     ./strawberry
     ./tidal.nix
+    ./trash-folder.nix
   ];
 
   home.username = userName;
