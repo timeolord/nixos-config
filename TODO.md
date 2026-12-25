@@ -7,7 +7,6 @@ The ground truth for planned work, kept in two way sync with the github issues b
 - [ ] should btrfs be in the config? or in melk-pc only (#4)
 - [ ] switch melkmobile to brtfs (#5)
 - [ ] get more wallpapers (#7)
-- [ ] create a new better portable iso that is way more minimal, but still contains all the stuff we need to fix our pc in case. (#8)
 - [ ] dpi/scaling for melkmobile (#9)
 - [ ] get rid of flake templates (#12)
 - [ ] sync up activity watch settings and stuff (#13)

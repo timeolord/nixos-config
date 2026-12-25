@@ -4,7 +4,7 @@ Manual steps for when things are broken or a machine is new. Day to day layout a
 
 ## fresh install
 
-1. Boot a NixOS installer. `nix build .#<host>-iso` on a working machine gives one with this config already in it, otherwise use the stock iso.
+1. Boot the stock NixOS installer from a usb.
 2. Partition, mount at /mnt and run `nixos-generate-config --root /mnt`.
 3. Clone this repo (it is public, so https works without keys) and give your user access:
 

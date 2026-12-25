@@ -362,3 +362,7 @@ hosts/melk-parents is a new standalone host: xfce with a locked windows like tas
 melk-lab removed on 2026/12/25
 
 hosts/melk-lab and its entry in flake.nix are gone, which also drops the melk-lab-iso package. system/nvidia.nix stays, since melk-pc and melkmobile import it, and so does hosts/melk-vm/lab-share.nix, which mounts a samba share and is unrelated to that host. the other five hosts evaluated with --no-write-lock-file to the same derivations as before. nothing was activated.
+
+install isos removed on 2026/12/25
+
+the <host>-iso packages, the nixos-generators input and the include-hardware switch in flake.nix are gone, since a stock nixos installer is kept on a usb. the todo item for a smaller recovery iso was dropped for the same reason. flake.lock only lost nixos-generators and its nixlib. all five hosts evaluated with --no-write-lock-file to the same derivations as before. nothing was activated.

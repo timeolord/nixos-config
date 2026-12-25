@@ -57,10 +57,6 @@
       # url = "path:/home/melk-pc/haskell/godsays";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -73,7 +69,6 @@
       home-manager,
       emacs-overlay,
       godsays-flake,
-      nixos-generators,
       sops-nix,
       ...
     }:
@@ -126,7 +121,7 @@
 	"melkmobile"
       ];
       generateSystem =
-        { userName, include-hardware }:
+        { userName }:
         let
           arguments = { inherit inputs userName; };
           user-module = ./hosts/${userName};
@@ -152,35 +147,20 @@
               home-manager.users.${userName} = (import ./home);
             }
             sops-nix.nixosModules.sops
-          ]
-          ++ (if include-hardware then [ hardware-module ] else [ ]);
+            hardware-module
+          ];
         };
       configurations = builtins.listToAttrs (
         map (userName: {
           name = userName;
           value = nixpkgs.lib.nixosSystem (generateSystem {
             inherit userName;
-            include-hardware = true;
           });
-        }) userNames
-      );
-      isos = builtins.listToAttrs (
-        map (userName: {
-          name = userName + "-iso";
-          value = nixos-generators.nixosGenerate (
-            (generateSystem {
-              inherit userName;
-              include-hardware = false;
-            })
-            // {
-              format = "install-iso";
-            }
-          );
         }) userNames
       );
     in
     {
-      packages.x86_64-linux = isos // {
+      packages.x86_64-linux = {
         rust-nightly = rust_pkgs.rust-bin.selectLatestNightlyWith (
           toolchain: toolchain.default.override { extensions = [ "rust-src" ]; }
         );
@@ -191,7 +171,6 @@
       nixosConfigurations = configurations // {
         melk-vm = nixpkgs.lib.nixosSystem (generateSystem {
           userName = "melk-vm";
-          include-hardware = true;
         });
         # skips the shared layers, which hold personal settings and secrets
         melk-parents = nixpkgs.lib.nixosSystem {

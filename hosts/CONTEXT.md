@@ -2,7 +2,7 @@
 
 One job: everything that differs between machines.
 
-Each `hosts/<host>/` holds `default.nix` (host module), `hardware.nix` (generated hardware config, left out of isos) and `hyprland.lua` (monitors and env, appended to `desktop/hyprland.lua`). melk-parents runs xfce, so it has no `hyprland.lua`. Shared nvidia settings live in `system/nvidia.nix`.
+Each `hosts/<host>/` holds `default.nix` (host module), `hardware.nix` (generated hardware config) and `hyprland.lua` (monitors and env, appended to `desktop/hyprland.lua`). melk-parents runs xfce, so it has no `hyprland.lua`. Shared nvidia settings live in `system/nvidia.nix`.
 
 | host | cpu | gpu | root | notes |
 |---|---|---|---|---|
