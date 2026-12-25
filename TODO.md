@@ -4,7 +4,6 @@ The ground truth for planned work, kept in two way sync with the github issues b
 
 ## open
 
-- [ ] should btrfs be in the config? or in melk-pc only (#4)
 - [ ] switch melkmobile to brtfs (#5)
 - [ ] get more wallpapers (#7)
 - [ ] dpi/scaling for melkmobile (#9)

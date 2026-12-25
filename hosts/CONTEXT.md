@@ -18,6 +18,6 @@ btrfs subvolumes `@` /, `@home` /home, `@nix` /nix, `@log` /var/log, `@snapshots
 
 ## adding a host
 
-1. make `hosts/<name>/` with the three files, copying `hardware.nix` from `nixos-generate-config`
+1. install onto a btrfs root, the default for new hosts; the shared weekly scrub in `system/config.nix` already covers it. then make `hosts/<name>/` with the three files, copying `hardware.nix` from `nixos-generate-config`
 2. add the name to `userNames` in `flake.nix`
 3. `git add hosts/<name>` and evaluate it (commands in `../CONTEXT.md`)

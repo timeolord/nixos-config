@@ -366,3 +366,7 @@ hosts/melk-lab and its entry in flake.nix are gone, which also drops the melk-la
 install isos removed on 2026/12/25
 
 the <host>-iso packages, the nixos-generators input and the include-hardware switch in flake.nix are gone, since a stock nixos installer is kept on a usb. the todo item for a smaller recovery iso was dropped for the same reason. flake.lock only lost nixos-generators and its nixlib. all five hosts evaluated with --no-write-lock-file to the same derivations as before. nothing was activated.
+
+btrfs as the default for new hosts on 2026/12/25
+
+the weekly btrfs scrub stays in system/config.nix instead of moving to melk-pc, and the install steps in README.md and hosts/CONTEXT.md now ask for a btrfs root.
