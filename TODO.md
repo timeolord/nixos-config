@@ -20,4 +20,3 @@ The ground truth for planned work, kept in two way sync with the github issues b
 - [ ] add word selection to godsays, in its own repo, then update its input in `flake.nix` (#21)
 - [ ] set up org babel in emacs (`home/emacs/emacs.el`) (#22)
 - [ ] set up french anki on the laptop, syncing its database from the desktop (`home/anki.nix`) (#23)
-- [ ] install melk-parents on the laptop over ssh (`hosts/melk-parents/CONTEXT.md`) (#24)
