@@ -16,5 +16,3 @@ The ground truth for planned work, kept in two way sync with the github issues b
 - [ ] add word selection to godsays, in its own repo, then update its input in `flake.nix` (#21)
 - [ ] set up org babel in emacs (`home/emacs/emacs.el`) (#22)
 - [ ] set up french anki on melkmobile, syncing its database from the desktop (`home/anki.nix`) (#23)
-- [x] get rid of flake templates (#12)
-- [x] `desktop/syspower.css` has a stray "rb" after a rule, check if it is a typo (#15)
