@@ -384,3 +384,7 @@ the three hosts left were evaluated with --no-write-lock-file after these change
 cleanup on 2026/12/25
 
 removed the size cache of the old rebuild preflight, a tracked compiled python file, the flake templates with flakeinit, a cd function that a later one in functions.fish replaced, the stray rb at the end of desktop/syspower.css and the stock commented out options in system/config.nix. the size cache stays ignored at any path until every host has run the new rb. all three hosts evaluated with --no-write-lock-file: melk-parents kept its derivation, and melk-pc and melkmobile only rebuild config.fish and what contains it. the todo sync test passes. nothing was built or activated.
+
+rb pulls fast forward only on 2026/12/25
+
+tools/rebuild.sh now runs git pull --ff-only, so a machine whose upstream history was rewritten can no longer merge the old history back and repush it; the pull stops with a hint to reset --hard origin/main and rerun. this followed the programs/cookies purge, where a plain merge pull would have reintroduced the removed files. the rare todo-sync divergence now also stops rb instead of auto merging, as noted in .github/CONTEXT.md. melk-pc and melkmobile rebuild only rebuild-system and its wrappers; melk-parents is unchanged since it has no rb. fish syntax checked, all three hosts evaluated with --no-write-lock-file. nothing was activated.

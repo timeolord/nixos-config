@@ -91,7 +91,11 @@ function main
         end
     end
     ensure_keys; or return 1
-    git pull; or return 1
+    # fast forward only so a rewritten upstream history can never be merged back and repushed
+    if not git pull --ff-only
+        echo "git pull was not a fast forward. if upstream history was rewritten, run: git reset --hard origin/main, then rerun rb" >&2
+        return 1
+    end
     ensure_keys; or return 1
     set -l rebuild_args --flake "/etc/nixos#$USER"
     set -l flake_root (string replace -r '#.*$' '' -- "$rebuild_args[2]")
