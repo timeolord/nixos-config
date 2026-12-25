@@ -14,6 +14,8 @@ let
 
     For scripts and one liners, do not use Python unless the project is already in Python or needs a library only Python has. Use rg, sed and awk for text, jq for JSON, and fish for glue between commands. Use mawk instead of awk only for very large ASCII files, since it counts bytes instead of characters and lacks the gawk extensions. When a script needs real logic, like a parser or data structures, write it in OCaml and run it with run-ocaml script.ml, which compiles it in a temporary directory first. Zig is still the choice for full programs.
 
+    Never delete files with rm, rmdir or find -delete, in commands or in throwaway scripts. Use trash-put instead: it takes the same flags as rm, moves the files to a trash folder that deletes them after seven days, and trash-restore brings them back. If trash-put refuses a path, tell me instead of deleting it another way.
+
     Whenever starting a new project, use the icm-architect skill and follow ICM (Interpretable Context Methodology) principles to lay out the workspace: a small routing AGENTS.md at the root, one folder per job, numbered folders where order matters, a CONTEXT.md contract in every working folder, reference material kept apart from outputs, and a check at the end of every step.
 
     Use atomic commits, one per logical change, each with a single lowercase sentence that minimally describes the change. Never add any Claude or AI attribution to commits or pull requests, including Co-Authored-By trailers or "generated with" notes.
@@ -84,6 +86,8 @@ in
     original = path.read_text() if path.exists() else ""
     settings = tomlkit.parse(original)
     settings.update(sandbox_mode="workspace-write", approval_policy="on-request", approvals_reviewer="auto_review")
+    # the sandbox only lets trash-put move files into folders listed here
+    settings.setdefault("sandbox_workspace_write", tomlkit.table())["writable_roots"] = ["${config.xdg.dataHome}/Trash", "/.Trash"]
     updated = tomlkit.dumps(settings)
     if updated != original:
         temporary = path.with_suffix(".toml.tmp")
