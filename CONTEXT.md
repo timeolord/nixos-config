@@ -12,7 +12,7 @@ One job: `flake.nix` turns the folders into systems and packages.
 
 ## outputs
 
-- `nixosConfigurations.<host>` for all five hosts
+- `nixosConfigurations.<host>` for all four hosts
 - opt in toolchains: `rust-nightly`, `zig-nightly`, `ghc-development` (ghc915 from haskell.nix), `codex-latest`. use them with `nix shell .#rust-nightly`; update with `nix flake update rust-overlay zig-overlay haskell-nix codex`.
 - claude code comes from `sadjow/claude-code-nix`, following the root nixpkgs, installed by `home/claude.nix`. update with `nix flake update claude-code`. haskell.nix may build planning tools during evaluation.
 
@@ -21,7 +21,7 @@ One job: `flake.nix` turns the folders into systems and packages.
 Evaluate every host for shared changes, or the touched host otherwise:
 
 ```fish
-for h in melktogo melk-pc melkmobile melk-vm melk-parents
+for h in melk-pc melkmobile melk-vm melk-parents
     nix eval --no-write-lock-file --raw .#nixosConfigurations.$h.config.system.build.toplevel.drvPath
 end
 ```

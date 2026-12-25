@@ -12,7 +12,6 @@ The ground truth for planned work, kept in two way sync with the github issues b
 - [ ] split `system/config.nix` into topic modules (boot, networking, audio, users, nix, firefox, fonts) (#14)
 - [ ] `desktop/syspower.css` has a stray "rb" after a rule, check if it is a typo (#15)
 - [ ] `home/emacs/emacs.el` python eglot hook contains "python-mode.", check it starts eglot (#16)
-- [ ] the current style runs `nvidia-smi` in waybar on melktogo, which has no nvidia card (`styles/current.nix`, `desktop/waybar.nix`) (#17)
 - [ ] drop the anki overlay fixes in `flake.nix` (tomlkit wheel, pkg-config, zstd) once nixpkgs carries them (#18)
 - [ ] drop the aw-core peewee 3.18.3 pin in `flake.nix` once aw-core accepts peewee 4 (#19)
 - [ ] make the vespers style change with the time of day (`styles/vespers.nix`) (#20)

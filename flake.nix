@@ -116,7 +116,6 @@
         })
       ];
       userNames = [
-        "melktogo"
         "melk-pc"
 	"melkmobile"
       ];
