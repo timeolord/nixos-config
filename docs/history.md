@@ -369,4 +369,4 @@ the <host>-iso packages, the nixos-generators input and the include-hardware swi
 
 btrfs as the default for new hosts on 2026/12/25
 
-the weekly btrfs scrub stays in system/config.nix instead of moving to melk-pc, and the install steps in README.md and hosts/CONTEXT.md now ask for a btrfs root.
+the weekly btrfs scrub stays in system/config.nix instead of moving to melk-pc, and the install steps in README.md and hosts/CONTEXT.md now ask for a btrfs root. the scrub now only turns on where / is btrfs, since the melkmobile log showed it failing every week with "not a btrfs filesystem: /".

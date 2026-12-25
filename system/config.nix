@@ -296,9 +296,9 @@
     dates = "weekly";
   };
 
-  # brtfs auto scrub to ensure file integrity
+  # btrfs auto scrub to ensure file integrity, only where root is btrfs since it fails on anything else
   services.btrfs.autoScrub = {
-    enable = true;
+    enable = config.fileSystems."/".fsType == "btrfs";
     interval = "weekly";
     fileSystems = [ "/" ];
   };

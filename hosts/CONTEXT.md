@@ -14,7 +14,7 @@ Each `hosts/<host>/` holds `default.nix` (host module), `hardware.nix` (generate
 
 ## melk-pc storage
 
-btrfs subvolumes `@` /, `@home` /home, `@nix` /nix, `@log` /var/log, `@snapshots` /.snapshots, all zstd and noatime. snapper takes a timeline snapshot every minute; cleanup every 10 minutes keeps the last hour, then 24 hourly, 7 daily and 4 weekly. fstab pins `subvol=@`, so `snapper rollback` does nothing here; the restore procedure is in `README.md`. the shared weekly btrfs scrub in `system/config.nix` targets / on every host.
+btrfs subvolumes `@` /, `@home` /home, `@nix` /nix, `@log` /var/log, `@snapshots` /.snapshots, all zstd and noatime. snapper takes a timeline snapshot every minute; cleanup every 10 minutes keeps the last hour, then 24 hourly, 7 daily and 4 weekly. fstab pins `subvol=@`, so `snapper rollback` does nothing here; the restore procedure is in `README.md`. the shared weekly btrfs scrub in `system/config.nix` targets / on every host where it is btrfs.
 
 ## adding a host
 
