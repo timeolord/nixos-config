@@ -1,5 +1,4 @@
 ~$
 result
-/hosts/melk-vm/access.nix
 # an installed rb from before the preflight removal still writes this once, drop when all hosts are rebuilt
 /tools/rebuild-size-cache.json

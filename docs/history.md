@@ -374,3 +374,9 @@ the weekly btrfs scrub stays in system/config.nix instead of moving to melk-pc, 
 melktogo removed on 2026/12/25
 
 the laptop died, so hosts/melktogo and its entry in flake.nix are gone. the todo item about nvidia-smi in waybar was dropped with it, since every host left that runs waybar has an nvidia card.
+
+melk-vm removed on 2026/12/25
+
+the windows hosted vm is being replaced by a new workstation without windows, so hosts/melk-vm is gone with its lab and windows shares and its restore script. its special cases in desktop/ (no lock screen, light session) and tools/rebuild.sh (no system key, path flake) went too, which changes nothing for the other hosts.
+
+the three hosts left were evaluated with --no-write-lock-file after these changes: melk-parents kept the same derivation, melk-pc only rebuilds the hyprland file and rebuild-system, and melkmobile also loses the scrub units. the rendered hyprland lua parses and rebuild.sh passes a fish syntax check. nothing was built or activated.

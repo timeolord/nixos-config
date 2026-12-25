@@ -104,7 +104,3 @@ umount /mnt; and reboot
 ```
 
 Keep the `.broken` subvolume until the restore is confirmed, then `btrfs subvolume delete` it. Home snapshots need `/home/.snapshots` to exist.
-
-## the windows vm
-
-Setup, bootstrap and its differences are in `hosts/melk-vm/CONTEXT.md`.

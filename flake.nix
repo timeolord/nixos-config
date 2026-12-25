@@ -168,9 +168,6 @@
         codex-latest = inputs.codex.packages.${system}.default;
       };
       nixosConfigurations = configurations // {
-        melk-vm = nixpkgs.lib.nixosSystem (generateSystem {
-          userName = "melk-vm";
-        });
         # skips the shared layers, which hold personal settings and secrets
         melk-parents = nixpkgs.lib.nixosSystem {
           specialArgs.userName = "melk-parents";

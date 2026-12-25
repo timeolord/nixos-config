@@ -8,7 +8,6 @@ Each `hosts/<host>/` holds `default.nix` (host module), `hardware.nix` (generate
 |---|---|---|---|---|
 | melk-pc | amd | nvidia | btrfs | snapper on / and /home, three monitors |
 | melkmobile | amd | nvidia | ext4 | lid switch ignored, yt6801 ethernet driver, three monitors |
-| melk-vm | qemu | virgl | ext4 | windows hosted vm, see `melk-vm/CONTEXT.md` |
 | melk-parents | intel | intel hd 4000 | btrfs | asus k56ca, one pool on the 750 GB hard drive with the 24 GB ssd as its cache, stands alone without the shared layers, see `melk-parents/CONTEXT.md` |
 
 ## melk-pc storage

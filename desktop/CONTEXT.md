@@ -3,7 +3,7 @@
 One job: the graphical session, shared by every host and style.
 
 - `hyprland.nix` (system): ly login, hyprland with xwayland using the pinned upstream package and portal, fcitx5, blueman, electron wayland. it adds `hyprland-home.nix` to the user.
-- `hyprland-home.nix` (home): renders palette placeholders in `hyprland.lua`, appends `hosts/<host>/hyprland.lua`, adds a lock binding except on melk-vm, and imports the component modules.
+- `hyprland-home.nix` (home): renders palette placeholders in `hyprland.lua`, appends `hosts/<host>/hyprland.lua`, adds a lock binding, and imports the component modules.
 - components: `kitty.nix`, `waybar.nix` with `waybar.css`, `scripture.nix` with `scripture.fish` (second bar scrolling a godsays verse every 300s), `dunst.nix`, `fuzzel.nix`, `hyprpaper.nix`, `input-method.nix`, and `syspower.*` for the power menu.
 - palettes come from `../styles/render.nix`; styles may override any of this with `lib.mkAfter` or `lib.mkForce`.
 

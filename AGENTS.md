@@ -1,6 +1,6 @@
 # nixos config, entry file
 
-NixOS and Home Manager configuration for melk-pc, melkmobile, melk-vm and melk-parents, built from one flake. The hostname and user name are the same on each machine. This file only routes; facts live in the folder they describe.
+NixOS and Home Manager configuration for melk-pc, melkmobile and melk-parents, built from one flake. The hostname and user name are the same on each machine. This file only routes; facts live in the folder they describe.
 
 ## where things live
 

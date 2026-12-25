@@ -4,10 +4,9 @@ let
   hyprland_base_config = builtins.replaceStrings [ "@wlrctl@" ] [ "${pkgs.wlrctl}/bin/wlrctl" ]
     (render_style (builtins.readFile ./hyprland.lua));
   additional_config = builtins.readFile (../hosts/${userName}/hyprland.lua);
-  lock_enabled = userName != "melk-vm";
   inherit (config.lib.stylix) colors;
   loginctl = "${pkgs.systemd}/bin/loginctl";
-  hyprland_config = hyprland_base_config + additional_config + lib.optionalString lock_enabled ''
+  hyprland_config = hyprland_base_config + additional_config + ''
     hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("${loginctl} lock-session"))
   '';
 in
@@ -30,7 +29,7 @@ in
     extraConfig = hyprland_config;
   };
 
-  services.hypridle = lib.mkIf lock_enabled {
+  services.hypridle = {
     enable = true;
     settings.general = {
       lock_cmd = "${pkgs.procps}/bin/pidof hyprlock >/dev/null || ${pkgs.hyprlock}/bin/hyprlock --no-fade-in";
@@ -40,7 +39,7 @@ in
     };
   };
 
-  xdg.configFile."hypr/hyprlock.conf" = lib.mkIf lock_enabled {
+  xdg.configFile."hypr/hyprlock.conf" = {
     text = ''
       background {
         monitor =
