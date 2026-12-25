@@ -9,7 +9,6 @@ The ground truth for planned work, kept in two way sync with the github issues b
 - [ ] get more wallpapers (#7)
 - [ ] create a new better portable iso that is way more minimal, but still contains all the stuff we need to fix our pc in case. (#8)
 - [ ] dpi/scaling for melkmobile (#9)
-- [ ] get rid of melk lab (#11)
 - [ ] get rid of flake templates (#12)
 - [ ] sync up activity watch settings and stuff (#13)
 - [ ] split `system/config.nix` into topic modules (boot, networking, audio, users, nix, firefox, fonts) (#14)

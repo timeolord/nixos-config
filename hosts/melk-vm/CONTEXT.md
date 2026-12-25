@@ -2,7 +2,7 @@
 
 `nixosConfigurations.melk-vm` uses the same system, Home Manager, application,
 Hyprland, and selected style modules as the physical machines. It is a separate
-host output, so the four existing hosts and their ISO outputs stay independent.
+host output, so the three existing hosts and their ISO outputs stay independent.
 
 `hardware.nix` describes a QEMU virtio disk labelled
 `nixos`. The VM uses BIOS GRUB, a swap file, and compressed memory swap. The

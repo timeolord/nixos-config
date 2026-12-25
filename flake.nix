@@ -123,7 +123,6 @@
       userNames = [
         "melktogo"
         "melk-pc"
-        "melk-lab"
 	"melkmobile"
       ];
       generateSystem =
