@@ -9,6 +9,10 @@ let
         --replace-fail "'.Trash/%s'" "'.trash/%s'" \
         --replace-fail "(volume, '.Trash')" "(volume, '.trash')"
       substituteInPlace trashcli/trash_dirs_scanner.py --replace-fail "(volume, '.Trash'," "(volume, '.trash',"
+
+      # upstream drops the copy when deleting the original fails halfway, which loses whatever was already deleted
+      substituteInPlace trashcli/put/janitor_tools/put_trash_dir.py \
+        --replace-fail "self.fs.remove_file(paths.backup_copy_path)" "return Left(UnableToMoveFileToTrash(error))"
     '';
   });
 in
