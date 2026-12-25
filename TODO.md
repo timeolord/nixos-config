@@ -17,4 +17,4 @@ The ground truth for planned work, kept in two way sync with the github issues b
 - [ ] make the vespers style change with the time of day (`styles/vespers.nix`) (#20)
 - [ ] add word selection to godsays, in its own repo, then update its input in `flake.nix` (#21)
 - [ ] set up org babel in emacs (`home/emacs/emacs.el`) (#22)
-- [ ] set up french anki on the laptop, syncing its database from the desktop (`home/anki.nix`) (#23)
+- [ ] set up french anki on melkmobile, syncing its database from the desktop (`home/anki.nix`) (#23)
