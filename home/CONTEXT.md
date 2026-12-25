@@ -15,7 +15,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 | `anki.nix` | anki with spacy and the french model |
 | `goals.nix` | goals.org: GOALS_PASSWORD_FILE and GOALS_GITHUB_TOKEN_FILE for `~/notes/goals-graph/goals.fish publish`, and on melkmobile the two minute goals-sync service running `todoist.fish`, which reads and writes goals.org on github, not ~/notes. the page reads goals.org from github too, so `goals.fish publish` is only for page changes. the sync needs `secrets/goals-github-token` and `secrets/todoist-token` |
 | `ssh/`, `gh.nix` | ssh key and github token from `../secrets`. gh.nix also writes the gh config, which makes gh use ssh for repos, so `gh config set` can not save |
-| `trash-folder.nix` | trash-cli, patched to call the shared trash of other volumes `/.trash`, and a daily user timer that deletes anything trashed over seven days ago, including what nautilus put there. agents are told to use `trash-put` instead of rm |
+| `trash-folder.nix` | trash-cli, patched to move files from other volumes and drives to `/.trash`, never to a `.Trash-1000` on the drive, and to keep its copy when a move fails halfway. a daily user timer deletes anything trashed over seven days ago, including what nautilus put there. agents are told to use `trash-put` instead of rm |
 | `python/startup.py` | python repl prompt, found through PYTHONSTARTUP |
 | `discord.nix` | stock discord |
 | `tidal.nix` | tidal cycles from nixpkgs `tidal-cycles-full`, `superdirt-start` wrapped in pw-jack, and tidal.el for `.tidal` files in emacs. run `superdirt-start`, then in a `.tidal` buffer `C-c C-s` starts tidal |

@@ -279,7 +279,7 @@
     dates = "weekly";
   };
 
-  # where home is its own volume, trash-put needs a sticky folder here for files outside of it, like in /tmp
+  # trash-put needs a sticky folder here for files that are on another volume than home, like usb drives or /tmp on melk-pc
   systemd.tmpfiles.rules = [ "d /.trash 1777 root root -" ];
 
   # btrfs auto scrub to ensure file integrity, only where root is btrfs since it fails on anything else
