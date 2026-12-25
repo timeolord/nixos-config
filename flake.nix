@@ -194,6 +194,14 @@
           userName = "melk-vm";
           include-hardware = true;
         });
+        # skips the shared layers, which hold personal settings and secrets
+        melk-parents = nixpkgs.lib.nixosSystem {
+          specialArgs.userName = "melk-parents";
+          modules = [
+            ./hosts/melk-parents
+            ./hosts/melk-parents/hardware.nix
+          ];
+        };
       };
     };
 }

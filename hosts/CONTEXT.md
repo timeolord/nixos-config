@@ -2,7 +2,7 @@
 
 One job: everything that differs between machines.
 
-Each `hosts/<host>/` holds `default.nix` (host module), `hardware.nix` (generated hardware config, left out of isos) and `hyprland.lua` (monitors and env, appended to `desktop/hyprland.lua`). Shared nvidia settings live in `system/nvidia.nix`.
+Each `hosts/<host>/` holds `default.nix` (host module), `hardware.nix` (generated hardware config, left out of isos) and `hyprland.lua` (monitors and env, appended to `desktop/hyprland.lua`). melk-parents runs xfce, so it has no `hyprland.lua`. Shared nvidia settings live in `system/nvidia.nix`.
 
 | host | cpu | gpu | root | notes |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ Each `hosts/<host>/` holds `default.nix` (host module), `hardware.nix` (generate
 | melk-lab | intel | nvidia | ext4 | empty monitor lua, hardware file has crlf endings |
 | melktogo | intel | none | ext4 | swap partition, preferred internal display |
 | melk-vm | qemu | virgl | ext4 | windows hosted vm, see `melk-vm/CONTEXT.md` |
+| melk-parents | intel | intel hd 4000 | btrfs | asus k56ca, one pool on the 750 GB hard drive with the 24 GB ssd as its cache, stands alone without the shared layers, see `melk-parents/CONTEXT.md` |
 
 ## melk-pc storage
 
