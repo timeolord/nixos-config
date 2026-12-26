@@ -410,3 +410,7 @@ trash-cli and the codex sandbox now use ~/.local/share/trash. home/trash-folder.
 anki declared through home manager on 2026/12/25
 
 home/anki.nix now uses programs.anki for preferences, sync and addons, so both desktops get the same anki. spacy and the french model are gone: they were built for python 3.13 while anki runs on 3.14, so they could not load. ankiconnect comes from nixpkgs. ankimorphs 6.4.0 is packaged in the module, with the startup step that copies its settings into the read only addon folder taken out, since that pops up a warning on every start. the old preferences were all defaults apart from syncing. anki 26.09.4 was run with an empty throwaway profile and no display: both addons loaded without popups, ankiconnect answered, and an ankimorphs recalc with read only settings ordered cards by unknown words. the login and the openrouter key wait for their secrets and were evaluated with throwaway ones. all three hosts evaluated with --no-write-lock-file, melk-parents to the same derivation, and the melkmobile home generation built. nothing was activated and a real sync was not tried.
+
+anki sync server module on 2026/12/25
+
+system/anki-sync-server.nix sets up the sync server built into anki, reachable only over tailscale. no host imports it yet, it waits for a dedicated server and secrets/anki-sync-password. evaluated by adding it to melkmobile with a throwaway password: port 27701 is open on tailscale0 only. it was not run.

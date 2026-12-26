@@ -13,6 +13,7 @@ One job: every secret, encrypted for the single age recipient in `../.sops.yaml`
 | `goals-github-token` | `home/goals.nix` | fine grained github token, contents read and write on timeolord/notes only, for the goals page and the todoist sync |
 | `openrouter-api-key` | `home/anki.nix` | openrouter key for the card pipeline in ~/language-learning, read through OPENROUTER_API_KEY_FILE |
 | `anki-sync-username`, `anki-sync-key` | `home/anki.nix` | ankiweb login for anki, the key is not the password |
+| `anki-sync-password` | `system/anki-sync-server.nix` | password for the self hosted sync server, only needed once a host imports it |
 | `age-key.txt.age` | bootstrap | the age identity, wrapped with a passphrase |
 
 The system key lives at /var/lib/sops-nix/key.txt (root fs, needed before /home mounts), the home key at ~/.config/sops/age/keys.txt. Restoring them is in `../README.md`.
@@ -29,6 +30,7 @@ Run from the repo root so `.sops.yaml` is found.
 - goals page password: the gh token command with `secrets/goals-password` in place of both `secrets/gh-token`s, at least 16 characters
 - goals github token: make a fine grained token on github with only timeolord/notes and contents read and write, then the gh token command with `secrets/goals-github-token`
 - openrouter key: the gh token command with `secrets/openrouter-api-key` in place of both `secrets/gh-token`s
+- anki sync server password: the gh token command with `secrets/anki-sync-password`
 - password: `mkpasswd -m yescrypt | tr -d '\n' > secrets/user-password; sops encrypt --in-place secrets/user-password`
 
 Never commit a plaintext key or decrypted secret, and never print secret values in notes or reports.
