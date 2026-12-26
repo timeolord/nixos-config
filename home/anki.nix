@@ -49,6 +49,19 @@ let
     '';
   };
 
+  # a card with a video aborts anki when the clip gets decoded on an nvidia card through va-api, so decode
+  # on the cpu instead. the flag has to be there before anki starts, hence a wrapper around the wrapper
+  anki-with-cpu-video = pkgs.anki // {
+    withAddons = addons: pkgs.symlinkJoin {
+      name = "anki-with-cpu-video-${pkgs.anki.version}";
+      paths = [ (pkgs.anki.withAddons addons) ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/anki --set QTWEBENGINE_CHROMIUM_FLAGS --disable-accelerated-video-decode
+      '';
+    };
+  };
+
   card_languages = [ "french" "mandarin" ];
 
   # one filter per language, told apart by the tag every note gets. the words are already split into
@@ -93,6 +106,7 @@ lib.mkMerge [
 
     programs.anki = {
       enable = true;
+      package = anki-with-cpu-video;
       addons = [
         pkgs.ankiAddons.anki-connect
         recalc-through-ankiconnect
