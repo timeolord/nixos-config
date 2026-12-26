@@ -414,3 +414,7 @@ home/anki.nix now uses programs.anki for preferences, sync and addons, so both d
 anki sync server module on 2026/12/25
 
 system/anki-sync-server.nix sets up the sync server built into anki, reachable only over tailscale. no host imports it yet, it waits for a dedicated server and secrets/anki-sync-password. evaluated by adding it to melkmobile with a throwaway password: port 27701 is open on tailscale0 only. it was not run.
+
+ankimorphs set up for the card pipeline on 2026/12/26
+
+home/anki.nix now gives ankimorphs one filter each for french and mandarin, turns on the known morphs folder, stops it from skipping approved cards while reviewing, and links its word lists from ~/language-learning/_shared/ankimorphs into the profile. a small addon adds recalcAnkiMorphs and isAnkiBusy to ankiconnect, since ankimorphs can otherwise only sort from its menu. tested in a throwaway profile on another port with 67 mandarin and 31 french sentences: they came out ordered by unknown words, and approving, rejecting and marking as known worked through mpv with simulated keys. all three hosts evaluated with --no-write-lock-file, melk-parents to the same derivation, and the melkmobile home generation built. nothing was activated.
