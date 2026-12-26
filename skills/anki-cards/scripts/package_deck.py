@@ -7,9 +7,8 @@ import json
 import mimetypes
 import re
 import shutil
-import sqlite3
 import tempfile
-from datetime import datetime, timezone
+from contextlib import contextmanager
 from pathlib import Path
 
 from anki.collection import Collection, ExportAnkiPackageOptions, ImportAnkiPackageOptions, ImportAnkiPackageRequest
@@ -20,15 +19,16 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def write_json(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+def find_only_collection():
+    found = list(Path.home().glob(".local/share/Anki2/*/collection.anki2"))
+    require(len(found) == 1, f"expected one anki profile, found {[str(p) for p in found]}; choose one with --collection")
+    return found[0]
 
 
-def snapshot(collection_path, output_path):
+@contextmanager
+def open_collection_copy(collection_path):
     require(collection_path.is_file(), f"missing collection: {collection_path}")
-    require(output_path.resolve() != collection_path.resolve(), "output must differ from collection")
-    with tempfile.TemporaryDirectory(prefix="anki-schema-") as directory:
+    with tempfile.TemporaryDirectory(prefix="anki-copy-") as directory:
         paths = [collection_path, Path(str(collection_path) + "-wal")]
         state = lambda: [(p.exists(), p.stat().st_size, p.stat().st_mtime_ns) if p.exists() else (False, 0, 0) for p in paths]
         before = state()
@@ -37,19 +37,19 @@ def snapshot(collection_path, output_path):
             if path.exists():
                 shutil.copy2(path, str(copied_path) + str(path)[len(str(collection_path)):])
         require(state() == before, "collection changed during copying; wait for edits and sync to finish, then retry")
-        with sqlite3.connect(copied_path) as database:
-            database.create_collation("unicase", lambda a, b: (a.casefold() > b.casefold()) - (a.casefold() < b.casefold()))
-            require(database.execute("pragma integrity_check").fetchone()[0] == "ok", "snapshot failed integrity check")
-            counts = dict(database.execute("select mid, count(*) from notes group by mid"))
         collection = Collection(str(copied_path))
         try:
-            models = collection.models.all()
-            result = {"captured_at": datetime.now(timezone.utc).isoformat(), "profile": collection_path.parent.name,
-                      "note_counts": {str(m["id"]): counts.get(m["id"], 0) for m in models}, "models": models}
-            write_json(output_path, result)
-            print(json.dumps({"models": len(models), "output": str(output_path)}))
+            require(collection.db.scalar("pragma integrity_check") == "ok", "copied collection failed integrity check")
+            yield collection
         finally:
             collection.close()
+
+
+def list_models(collection_path):
+    with open_collection_copy(collection_path) as collection:
+        for model in collection.models.all():
+            print(json.dumps({"model": model["name"], "fields": [f["name"] for f in model["flds"]],
+                              "templates": [t["name"] for t in model["tmpls"]], "notes": collection.models.use_count(model)}, ensure_ascii=False))
 
 
 def install_models(collection, models):
@@ -122,28 +122,29 @@ def verify_package(package_path, models, expected, directory):
         collection.close()
 
 
-def build(input_path, output_path, registry_path):
+def build(input_path, output_path, collection_path):
     require(output_path.suffix == ".apkg", "output must end in .apkg")
     data = json.loads(input_path.read_text())
     require(isinstance(data.get("namespace"), str) and data["namespace"].strip(), "namespace is required")
     require(isinstance(data.get("notes"), list) and data["notes"], "notes must be a nonempty list")
-    registry = {m["name"]: m for m in json.loads(registry_path.read_text())["models"]}
+    with open_collection_copy(collection_path) as collection:
+        live_models = {m["name"]: m for m in collection.models.all()}
     names = {n["model"] for n in data["notes"]}
-    require(names <= registry.keys(), f"unknown models: {names - registry.keys()}")
-    models = [registry[name] for name in sorted(names)]
+    require(names <= live_models.keys(), f"unknown models: {names - live_models.keys()}")
+    models = [live_models[name] for name in sorted(names)]
     expected = {}
     for note in data["notes"]:
         require(isinstance(note.get("key"), str) and note["key"].strip(), "each note needs a stable key")
         require(isinstance(note.get("deck"), str) and note["deck"].strip(), "each note needs a deck")
         require(type(note.get("cards")) is int and note["cards"] > 0, "each note needs an intended card count")
-        fields = [f["name"] for f in registry[note["model"]]["flds"]]
+        fields = [f["name"] for f in live_models[note["model"]]["flds"]]
         require(set(note["fields"]) == set(fields), f"wrong fields for {note['key']}: expected {fields}")
         require(all(isinstance(v, str) for v in note["fields"].values()), "field values must be HTML strings")
         require(note["fields"][fields[0]].strip(), "first field cannot be empty")
         require(all(isinstance(t, str) and t and not any(c.isspace() for c in t) for t in note["tags"]), "tags must be nonempty strings without whitespace")
         guid = note_guid(data["namespace"], note["key"])
         require(guid not in expected, f"duplicate note key: {note['key']}")
-        expected[guid] = dict(note, model_id=registry[note["model"]]["id"])
+        expected[guid] = dict(note, model_id=live_models[note["model"]]["id"])
     with tempfile.TemporaryDirectory(prefix="anki-build-") as directory:
         directory = Path(directory)
         package_path = directory / "deck.apkg"
@@ -178,18 +179,18 @@ def build(input_path, output_path, registry_path):
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
-    inspect = commands.add_parser("snapshot")
-    inspect.add_argument("--collection", type=Path, required=True)
-    inspect.add_argument("--output", type=Path, required=True)
+    listing = commands.add_parser("list_models")
     export = commands.add_parser("build")
     export.add_argument("--input", type=Path, required=True)
     export.add_argument("--output", type=Path, required=True)
-    export.add_argument("--registry", type=Path, default=Path(__file__).resolve().parents[1] / "references" / "models.json")
+    for command in (listing, export):
+        command.add_argument("--collection", type=Path)
     args = parser.parse_args()
-    if args.command == "snapshot":
-        snapshot(args.collection.resolve(), args.output.resolve())
+    collection_path = (args.collection or find_only_collection()).resolve()
+    if args.command == "list_models":
+        list_models(collection_path)
     else:
-        build(args.input.resolve(), args.output.resolve(), args.registry.resolve())
+        build(args.input.resolve(), args.output.resolve(), collection_path)
 
 
 if __name__ == "__main__":

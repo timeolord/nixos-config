@@ -4,7 +4,7 @@ Researched on 2026-11-01. The authoring rules below combine practitioner guidanc
 
 ## Starting point
 
-[Michael Nielsen, Augmenting Long-term Memory](https://augmentingcognition.com/ltm.html), 2018, treats card writing as a skill developed through use. Select material connected to meaningful work, retrieve actively, and refine prompts as understanding improves. Break unreliable questions into focused components while retaining useful integrative questions. Atomicity depends on the learner's existing conceptual chunks; it does not restrict cards to elementary facts. Use linked questions to retain explanations and relationships, then return to the original activity to apply them.
+[Michael Nielsen, Augmenting Long-term Memory](https://augmentingcognition.com/ltm.html), 2018, treats card writing as a skill developed through use. Select material connected to meaningful work, retrieve actively, and refine prompts as understanding improves. Break unreliable questions into focused components while retaining useful integrative questions. Atomicity depends on the learner's existing conceptual chunks; it does not restrict cards to elementary facts. He makes a card when a fact seems worth ten minutes of his future time, and usually takes 5 to 20 from a paper, since fewer than 5 leave it isolated from everything else he knows. Use linked questions to retain explanations and relationships, then return to the original activity to apply them.
 
 ## Prompt design
 
@@ -28,4 +28,4 @@ Our practical application: review consistently, attempt an answer before reveali
 
 [Packaged decks](https://docs.ankiweb.net/manual/importing/packaged-decks) explains that `.apkg` can contain notes, cards, note types, media, and learning progress. Import settings and schema changes affect updates; retain stable note identity and compatible note types. Validate with Anki's own importer. Implementation references: [collection API](https://github.com/ankitects/anki/blob/main/pylib/anki/collection.py), [model API](https://github.com/ankitects/anki/blob/main/pylib/anki/models.py), and [package options](https://github.com/ankitects/anki/blob/main/proto/anki/import_export.proto).
 
-The [Anki 26.08 importer](https://github.com/ankitects/anki/blob/26.08/rslib/src/import_export/package/apkg/import/notes.rs) compares integer second modification timestamps. Even its always update mode skips notes with equal timestamps. This matters when rebuilding packages rapidly during validation.
+The [Anki importer](https://github.com/ankitects/anki/blob/main/rslib/src/import_export/package/apkg/import/notes.rs) compares integer second modification timestamps. Even its always update mode skips notes with equal timestamps. This matters when rebuilding packages rapidly during validation.

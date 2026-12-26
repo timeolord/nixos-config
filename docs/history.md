@@ -422,3 +422,11 @@ home/anki.nix now gives ankimorphs one filter each for french and mandarin, turn
 anki decodes video on the cpu on 2026/12/26
 
 anki aborted as soon as a card with a video was shown, in the reviewer or the editor: qtwebengine could not import the frame that va-api had decoded on the nvidia card (gbm_bo_import returned nullptr). home/anki.nix now wraps anki with QTWEBENGINE_CHROMIUM_FLAGS=--disable-accelerated-video-decode, other apps keep hardware decoding. the crash was reproduced under cage with a headless output on the real card, and the built package with the flag played a 480p clip there and opened the editor. all three hosts evaluated with --no-write-lock-file, melk-parents to the same derivation, and the melkmobile home generation built. nothing was activated.
+
+anki card skill puts topic decks under trivia on 2026/12/26
+
+skills/anki-cards/SKILL.md now tells agents to give each topic or article its own subdeck, All::Trivia::<Topic>, and its example uses one. the skill built for melkmobile and evaluated for melk-pc. not activated.
+
+anki card skill reads note types live and picks fewer cards on 2026/12/26
+
+the stored note types (models.json, note_types.md) and the snapshot command are gone. package_deck now reads them from a temporary copy of the live collection on every run, and list_models prints them. SKILL.md got rules for what to learn: the gist, ranked by importance, 8 to 15 cards for an article, and an approved list before building more than 10. unused pyyaml is gone from the wrapper, and the stale ~/.codex/skills/anki-cards.backup went to the trash.
