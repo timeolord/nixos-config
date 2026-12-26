@@ -12,9 +12,9 @@ Deliver an actual `.apkg`, its editable JSON input, and a brief note and card co
 1. Read the source and establish what the learner needs to retrieve in practice. Select useful knowledge rather than turning every sentence into a card. Explain unfamiliar prerequisites before drilling them. Do useful work with the available context; ask only when a missing goal or source changes the result.
 2. Write one focused retrieval task per card, with a clear answer criterion. Include enough subject, conditions, units, and version context to make it meaningful when mixed with unrelated decks months later. Keep the required answer short; put explanation and source attribution after it on the back.
 3. Include causes, distinctions, examples, boundary conditions, and small applications where useful. Build difficult integrations on simpler prompts. Keep long derivations, essays, and open practice exercises separate from ordinary recall cards.
-4. Prefer direct questions with `Basic`. Use `Cloze` for genuinely useful completion tasks, retaining enough context to identify the missing concept. Use different cloze numbers for separate retrieval tasks; the same number hides multiple spans together. Check every generated sibling for answer leakage. Reverse only when both directions have independent value and unique answers.
+4. Prefer direct questions with `Basic With Source`, or `Basic` when there is no source to give. Use `Cloze` for genuinely useful completion tasks, retaining enough context to identify the missing concept. Use different cloze numbers for separate retrieval tasks; the same number hides multiple spans together. Check every generated sibling for answer leakage. Reverse only when both directions have independent value and unique answers.
 5. Resolve ambiguity, trivia, accidental hints, overlapping prompts, and interference between similar concepts. Avoid broad lists; split independent members or ask for a specific relationship. Use diagrams and audio when they test the intended skill. Do not invent source claims, media, quotations, or certainty.
-6. Record a source URL or document locator for each note. Existing models lack a generic source field, so append a small source link to `Back` or `Back Extra`, or use the specialized model's appropriate field. For reversed models, either side may become a question; retain provenance in an optional `source` property in the editable JSON when adding it to a field would cue or clutter recall. Do not add fields to an existing shared model to accommodate one deck.
+6. Record a source URL or document locator for each note. `Basic With Source` has a `Source` field for this: put one bare address in it, without HTML, because the template makes the link and the style formats it. Give the one source that supports the whole answer. For `Cloze`, append a small source link to `Back Extra`; for specialized models use their appropriate field. For reversed models, either side may become a question; retain provenance in an optional `source` property in the editable JSON when adding it to a field would cue or clutter recall. Do not add fields to an existing shared model to accommodate one deck.
 
 ## Shared note types
 
@@ -43,10 +43,11 @@ Use this input shape, with exact field names from the selected model:
     {
       "key": "symbolic_link_command",
       "deck": "Computing::Unix",
-      "model": "Basic",
+      "model": "Basic With Source",
       "fields": {
         "Front": "On Unix, which command creates a symbolic link named alias pointing to target?",
-        "Back": "<code>ln -s target alias</code><br><small>Source: ln(1), symbolic links</small>"
+        "Back": "<code>ln -s target alias</code>",
+        "Source": "https://man7.org/linux/man-pages/man1/ln.1.html"
       },
       "tags": ["unix::files"],
       "cards": 1

@@ -5,6 +5,7 @@ Inspected on 2026-11-01 in `/home/melkmobile/.local/share/Anki2/User 1/collectio
 | Name | Model ID | Fields in order | Templates | Notes |
 | --- | --- | --- | --- | --- |
 | Basic | 1705255636952 | Front, Back | Card 1 | 31 |
+| Basic With Source | 1798273188640 | Front, Back, Source | Card 1 | 19 |
 | Basic (and reversed card) | 1705255636953 | Front, Back | Card 1, Card 2 | 22 |
 | Basic (optional reversed card) | 1705255636954 | Front, Back, Add Reverse | Card 1, Card 2 | 0 |
 | Basic (type in the answer) | 1705255636955 | Front, Back | Card 1 | 0 |
@@ -16,7 +17,9 @@ Inspected on 2026-11-01 in `/home/melkmobile/.local/share/Anki2/User 1/collectio
 | Vocabulary-French | 1750517063106 | Word, Example Sentence, Sentence Reading, Sentence Translation, Meaning, Reading, Grammatical Gender, Language | Used in Sentence, Gender, English to Target Language, Sentence Translation, Reading, Read Sentence, English Word Production, Vocab Alone | 5 |
 | 🇫🇷 MvJ | 1783292436035 | Sentence, Sentence Audio, Word, Word Audio, Definition, Definition Audio, am-study-morphs, Image, Notes, Context | 🇫🇷 MvJ | 9076 |
 
-Use `Basic` for general questions and `Cloze` for focused completions. `Basic (and reversed card)` always generates two directions; `Basic (optional reversed card)` uses the `Add Reverse` field to enable the second direction. Use the typing variant only when exact written production is the goal.
+`Basic With Source` was added on 2026-12-26. It is `Basic` plus `Source`, which holds one bare address and shows as a small grey link under the answer, or not at all when empty.
+
+Use `Basic With Source` for general questions, `Basic` when there is no source, and `Cloze` for focused completions. `Basic (and reversed card)` always generates two directions; `Basic (optional reversed card)` uses the `Add Reverse` field to enable the second direction. Use the typing variant only when exact written production is the goal.
 
 `Vocabulary-French` has eight templates, some conditional. Inspect template requirements and use the intended `cards` count to catch excessive siblings. The imported sentence and listening models may have complex JavaScript, static media, or add-on assumptions; they are available when the exercise needs them, rather than mandatory for all language cards. `Refold Sentence Miner: Sentence` contains Pinyin fields, so do not choose it for French based on its name alone.
 

@@ -12,7 +12,8 @@
     "1717627502205": 0,
     "1352568357693": 0,
     "1750517063106": 5,
-    "1783292436035": 9076
+    "1783292436035": 9076,
+    "1798273188640": 19
   },
   "models": [
     {
@@ -1591,6 +1592,90 @@
             2,
             3,
             7
+          ]
+        ]
+      ],
+      "originalStockKind": 1
+    },
+    {
+      "id": 1798273188640,
+      "name": "Basic With Source",
+      "type": 0,
+      "mod": 1798273188,
+      "usn": -1,
+      "sortf": 0,
+      "did": null,
+      "tmpls": [
+        {
+          "name": "Card 1",
+          "ord": 0,
+          "qfmt": "{{Front}}",
+          "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}\n\n{{#Source}}<a class=\"source\" href=\"{{text:Source}}\">{{text:Source}}</a>{{/Source}}",
+          "bqfmt": "",
+          "bafmt": "",
+          "did": null,
+          "bfont": "",
+          "bsize": 0,
+          "id": 600393090412729162
+        }
+      ],
+      "flds": [
+        {
+          "name": "Front",
+          "ord": 0,
+          "sticky": false,
+          "rtl": false,
+          "font": "Arial",
+          "size": 20,
+          "description": "",
+          "plainText": false,
+          "collapsed": false,
+          "excludeFromSearch": false,
+          "id": 5406741355920253321,
+          "tag": null,
+          "preventDeletion": false
+        },
+        {
+          "name": "Back",
+          "ord": 1,
+          "sticky": false,
+          "rtl": false,
+          "font": "Arial",
+          "size": 20,
+          "description": "",
+          "plainText": false,
+          "collapsed": false,
+          "excludeFromSearch": false,
+          "id": -814409314794232183,
+          "tag": null,
+          "preventDeletion": false
+        },
+        {
+          "name": "Source",
+          "ord": 2,
+          "sticky": false,
+          "rtl": false,
+          "font": "Arial",
+          "size": 20,
+          "description": "",
+          "plainText": false,
+          "collapsed": false,
+          "excludeFromSearch": false,
+          "id": 7904614128052160184,
+          "tag": null,
+          "preventDeletion": false
+        }
+      ],
+      "css": ".card {\n    font-family: arial;\n    font-size: 20px;\n    text-align: center;\n    color: black;\n    background-color: white;\n}\n/* the address stays on one line and gets cut off when it is too long */\n.source {\n    display: block;\n    max-width: 90%;\n    margin: 40px auto 0;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    color: #888;\n    font-size: 14px;\n}\n",
+      "latexPre": "\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\\begin{document}\n",
+      "latexPost": "\\end{document}",
+      "latexsvg": false,
+      "req": [
+        [
+          0,
+          "any",
+          [
+            0
           ]
         ]
       ],
