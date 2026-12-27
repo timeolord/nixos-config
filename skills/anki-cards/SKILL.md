@@ -92,4 +92,6 @@ Anki compares note modification times in seconds. Build successive revisions in 
 
 The helper builds in an empty temporary collection, includes only selected models, exports fresh cards with media and without scheduling or deck presets, then imports twice into another temporary collection to check content, model compatibility, media, and duplicate prevention. Inspect the emitted HTML preview for wording, formatting, and answer leakage. HTML preview cannot verify JavaScript, audio playback, or mobile behavior; use a disposable Anki profile for those when relevant. An `.apkg` is required even when a text preview is also requested.
 
+The build also prints `compound_answers`, the keys of notes whose `Back` holds more than one sentence or over 15 words before the first `<small>`. Reread each with the half right test and split it if it fails. The list is only a hint: a card missing from it can still hold two ideas, and a listed one can be fine.
+
 Return links to the package, JSON, and preview with note and card counts and any unresolved source issue. Creating a package does not authorize importing it into the user's live collection, syncing, or changing scheduling settings.

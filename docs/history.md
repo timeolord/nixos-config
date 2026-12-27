@@ -430,3 +430,7 @@ skills/anki-cards/SKILL.md now tells agents to give each topic or article its ow
 anki card skill reads note types live and picks fewer cards on 2026/12/26
 
 the stored note types (models.json, note_types.md) and the snapshot command are gone. package_deck now reads them from a temporary copy of the live collection on every run, and list_models prints them. SKILL.md got rules for what to learn: the gist, ranked by importance, 8 to 15 cards for an article, and an approved list before building more than 10. unused pyyaml is gone from the wrapper, and the stale ~/.codex/skills/anki-cards.backup went to the trash.
+
+anki card skill puts one idea on each card on 2026/12/26
+
+skills/anki-cards/SKILL.md dropped its card limit and now chooses ideas instead of cards, includes doubtful ones, picks the depth from the source and shows it for approval. each card has to pass the half right test: if part of an answer can be right and part wrong, it gets split. package_deck prints compound_answers, a hint listing notes with a long answer or more than one sentence. its doctest passed, the gravity and grace deck built with it and had 192 of 238 notes flagged. the skill built for melkmobile and all three hosts evaluated with --no-write-lock-file. not activated.

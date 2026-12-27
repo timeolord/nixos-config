@@ -72,6 +72,27 @@ def note_guid(namespace, key):
     return hashlib.sha256(json.dumps([namespace, key], ensure_ascii=False).encode()).hexdigest()[:20]
 
 
+def read_required_answer(note):
+    before_small_text = re.split(r"<small\b", note["fields"].get("Back", ""), maxsplit=1)[0]
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", before_small_text)).split())
+
+
+def find_compound_answers(notes):
+    """
+    >>> note = lambda key, back: {"key": key, "fields": {"Back": back}}
+    >>> find_compound_answers([
+    ...     note("one_claim", "Any aim at all.<br><br><small>Like a branch. To someone drowning.</small>"),
+    ...     note("two_sentences", "It runs out. Then we fall back on fear."),
+    ...     note("extra_paragraph", "Balance.<br><br>But it is imaginary."),
+    ...     note("fifteen_words", "word " * 15), note("sixteen_words", "word " * 16),
+    ...     {"key": "cloze", "fields": {"Text": "{{c1::word}}"}}])
+    ['two_sentences', 'extra_paragraph', 'sixteen_words']
+    """
+    # only a hint: a short answer can still hold two ideas, and an abbreviation can look like the end of a sentence
+    return [note["key"] for note in notes for required_answer in [read_required_answer(note)]
+            if len(required_answer.split()) > 15 or re.search(r"[.?!][\"')”’]*\s+\S", required_answer)]
+
+
 def preview_frame(collection, content):
     def inline_asset(match):
         path = Path(collection.media.dir()) / html.unescape(match[2])
@@ -173,7 +194,8 @@ def build(input_path, output_path, collection_path):
         shutil.copy2(package_path, output_path)
         output_path.with_suffix(".html").write_text(preview)
         print(json.dumps({"notes": len(expected), "cards": sum(n["cards"] for n in expected.values()),
-                          "models": sorted(names), "output": str(output_path), "verified_imports": 2}))
+                          "models": sorted(names), "output": str(output_path), "verified_imports": 2,
+                          "compound_answers": find_compound_answers(data["notes"])}, ensure_ascii=False))
 
 
 def main():
