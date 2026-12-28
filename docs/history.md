@@ -434,3 +434,7 @@ the stored note types (models.json, note_types.md) and the snapshot command are 
 anki card skill puts one idea on each card on 2026/12/26
 
 skills/anki-cards/SKILL.md dropped its card limit and now chooses ideas instead of cards, includes doubtful ones, picks the depth from the source and shows it for approval. each card has to pass the half right test: if part of an answer can be right and part wrong, it gets split. package_deck prints compound_answers, a hint listing notes with a long answer or more than one sentence. its doctest passed, the gravity and grace deck built with it and had 192 of 238 notes flagged. the skill built for melkmobile and all three hosts evaluated with --no-write-lock-file. not activated.
+
+super m mirrors the focused screen on 2026/12/27
+
+tools/toggle-screen-mirroring.fish shows the focused screen on every other connected screen, and a second run goes back. the way back is a config reload, which leaves all workspaces on the mirrored screen, so the command saves where they were and puts them back. the built command was run in a sandboxed nested hyprland with virtual screens, for the configured desk and for the screens plugged into melkmobile that day: screens, positions and workspaces came back the same twice in a row, and unplugging the mirrored screen could be recovered by running it again. super m itself was not pressed, since hyprland ignored simulated keys there, and no real screen was mirrored. all three hosts evaluated with --no-write-lock-file, melk-parents to the same derivation. nothing was activated.

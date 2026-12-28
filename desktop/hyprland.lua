@@ -99,6 +99,7 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float())
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + W", hl.dsp.layout("swapwithmaster"))
 hl.bind(mainMod .. " + Tab", hl.dsp.window.cycle_next())
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("toggle-screen-mirroring"))
 
 -- resize the active window
 hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = -50, y = 0, relative = true }))

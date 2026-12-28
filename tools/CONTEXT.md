@@ -24,6 +24,7 @@ Each `<name>.fish` here becomes a command; its runtime packages are listed in `h
 | `latex-watch` | `latexmk` continuously in the current dir; emacs calls it |
 | `dunst-reload` | restarts dunst and sends test notifications |
 | `run-ocaml` | compiles an ocaml script in a temp dir and runs it with the remaining arguments, str and unix are linked in |
+| `toggle-screen-mirroring` | shows the focused screen on every other screen, or goes back to separate screens with each workspace where it was; super m calls it |
 
 ## check
 

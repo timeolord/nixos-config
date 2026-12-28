@@ -18,6 +18,7 @@ let
     dunst-reload = [ procps notify-desktop ];
     fix-permissions = [ acl ];
     run-ocaml = [ ocaml gcc ];
+    toggle-screen-mirroring = [ jq ];
   };
   make_helper = name: deps: pkgs.writers.writeFishBin name
     ("set -p PATH ${lib.makeBinPath deps}\n" + builtins.readFile ./${name}.fish);
