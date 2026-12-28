@@ -18,6 +18,7 @@ One job: the user's environment. `default.nix` holds xdg dirs (lowercase, not cr
 | `trash-folder.nix` | trash-cli, patched to use `~/.local/share/trash`, and `/.trash` for files from other volumes and drives, never to a `.Trash-1000` on the drive, and to keep its copy when a move fails halfway. a daily user timer deletes anything trashed over seven days ago, including what nautilus put there: it only knows the name `Trash`, so that is a link to `trash`. agents are told to use `trash-put` instead of rm |
 | `python/startup.py` | python repl prompt, found through PYTHONSTARTUP |
 | `discord.nix` | stock discord |
+| `thunderbird.nix` | thunderbird with the work account. the account settings are the encrypted `../secrets/thunderbird-account.js`, linked in as user.js, and every folder is checked so sent mail is kept on disk too. mail is in ~/.config/thunderbird. sign in to microsoft once on each host. user.js is applied again on every start, so an account added in the app is gone after a restart, add it to the secret instead |
 | `tidal.nix` | tidal cycles from nixpkgs `tidal-cycles-full`, `superdirt-start` wrapped in pw-jack, and tidal.el for `.tidal` files in emacs. run `superdirt-start`, then in a `.tidal` buffer `C-c C-s` starts tidal |
 
 ## mutable data that flows back into the repo

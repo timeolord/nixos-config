@@ -23,6 +23,7 @@
     ./spelling
     ./emacs
     ./strawberry
+    ./thunderbird.nix
     ./tidal.nix
     ./trash-folder.nix
   ];

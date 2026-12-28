@@ -14,6 +14,7 @@ One job: every secret, encrypted for the single age recipient in `../.sops.yaml`
 | `openrouter-api-key` | `home/anki.nix` | openrouter key for the card pipeline in ~/language-learning, read through OPENROUTER_API_KEY_FILE |
 | `anki-sync-username`, `anki-sync-key` | `home/anki.nix` | ankiweb login for anki, the key is not the password |
 | `anki-sync-password` | `system/anki-sync-server.nix` | password for the self hosted sync server, only needed once a host imports it |
+| `thunderbird-account.js` | `home/thunderbird.nix` | thunderbird account settings, encrypted because they hold the work address. no password or login token |
 | `age-key.txt.age` | bootstrap | the age identity, wrapped with a passphrase |
 
 The system key lives at /var/lib/sops-nix/key.txt (root fs, needed before /home mounts), the home key at ~/.config/sops/age/keys.txt. Restoring them is in `../README.md`.
