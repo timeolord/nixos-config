@@ -9,10 +9,12 @@ in
   # would then open that instead of ~/.config/thunderbird
   programs.thunderbird = {
     enable = true;
-    # only the inbox is checked otherwise, so sent mail never gets downloaded
-    policies.Preferences."mail.server.default.check_all_folders_for_new" = {
-      Value = true;
-      Status = "locked";
+    policies.Preferences = lib.mapAttrs (_preference_name: value: { Value = value; Status = "locked"; }) {
+      # only the inbox is checked otherwise, so sent mail never gets downloaded
+      "mail.server.default.check_all_folders_for_new" = true;
+      # show every folder on the server, not just the subscribed ones. microsoft's sent items
+      # folder stays hidden otherwise
+      "mail.server.default.using_subscription" = false;
     };
   };
 
